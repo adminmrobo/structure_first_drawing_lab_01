@@ -1,4 +1,4 @@
-# 런웨이 — AI에게 건네는 드로잉 규칙 v1.0
+# 런웨이 — AI에게 건네는 드로잉 규칙 v1.1
 
 > 구조 먼저 그리기 연구실 01 · 옷장 편 · 1관 마지막 장. 페이지: https://adminmrobo.github.io/structure_first_drawing_lab_01/runway.html
 
@@ -27,7 +27,7 @@
    1세트: `The hem curves around the body.`  
    2세트: `The hem wraps around the hips and thighs as a curved ellipse, never a straight horizontal line.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -61,7 +61,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Big shadows first, small wrinkles last.`  
    2세트: `Shadow order: large form shadows first, then fold shadows, then at most 5 small wrinkles per garment.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
@@ -95,7 +95,7 @@ Not resembling any real person or famous character; no text, numbers or logos in
    1세트: `Layer from the inside out: shirt, vest, coat.`  
    2세트: `Layering order from the inside: shirt, then knit vest, then coat; the shirt collar sits on top of the vest, and the coat lies on top of both.`
 
-### 최종 프롬프트 (심사 대기 · 보강판 후보)
+### 최종 프롬프트 (2세트)
 
 ```
 Illustration, vertical 2:3.
