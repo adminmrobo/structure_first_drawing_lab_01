@@ -1,0 +1,152 @@
+{
+ "version": "1.0",
+ "date": "2026-12-05",
+ "sid": "sf01",
+ "repo": "structure_first_drawing_lab_01",
+ "short": "구조 먼저 그리기 연구실 01 · 옷장 편",
+ "theme": "핏 · 접점 · 소재 · 움직임",
+ "stage": "옷장 앞 런웨이",
+ "stage_en": "clothing racks and a large wardrobe beside the runway",
+ "parts": [
+  [
+   "02_fit.html",
+   "2부 핏"
+  ],
+  [
+   "03_material.html",
+   "3부 소재"
+  ],
+  [
+   "04_motion.html",
+   "4부 움직임"
+  ]
+ ],
+ "framing": "full body, walking toward the camera on the runway",
+ "outfit": {
+  "haru": "oversized white T-shirt that hangs off the shoulders, straight jeans, sneakers",
+  "sia": "light beige trench coat over a navy knee-length skirt, ankle boots",
+  "moa": "white shirt, knit vest, and an open camel wool coat, long pleated skirt"
+ },
+ "outfit_ko": {
+  "haru": "어깨가 흘러내리는 큰 흰 티셔츠와 청바지",
+  "sia": "베이지 트렌치코트와 남색 치마",
+  "moa": "셔츠·니트 조끼·울 코트 겹쳐 입기"
+ },
+ "pose": {
+  "haru": "relaxed walk, arms swinging",
+  "sia": "fast stride, coat hem flying behind",
+  "moa": "walking with the right elbow bent, holding a small bag"
+ },
+ "style": null,
+ "rules": {
+  "haru": [
+   [
+    "헐렁한 옷은 남는 천만큼 주름이 생긴다.",
+    "Loose clothes fold by the amount of extra fabric.",
+    "Fit decides the fold count: an oversized top shows a few large drapes hanging from the shoulders; a fitted top would show only 2-3 folds at the joints."
+   ],
+   [
+    "천이 걸리는 접점(어깨·팔꿈치·허리)부터 정한다.",
+    "Decide where the fabric hangs first: shoulders, elbows, waist.",
+    "Mark the contact points first — shoulder line, elbow, waistband — and let every fold start from one of them."
+   ],
+   [
+    "밑단은 몸의 볼륨을 따라 휘게 그린다.",
+    "The hem curves around the body.",
+    "The hem wraps around the hips and thighs as a curved ellipse, never a straight horizontal line."
+   ]
+  ],
+  "sia": [
+   [
+    "걷는 방향 반대로 옷자락이 끌린다.",
+    "The clothes trail behind the walking direction.",
+    "She walks forward, so the coat and skirt hems trail backward and the folds stream from the front leg toward the back."
+   ],
+   [
+    "굽힌 관절 안쪽에 주름이 모인다.",
+    "Folds gather on the inside of bent joints.",
+    "At every bent elbow or knee: 3-4 tight folds on the inner side, smooth stretched fabric on the outer side."
+   ],
+   [
+    "큰 그림자 먼저, 잔주름은 마지막에 조금만.",
+    "Big shadows first, small wrinkles last.",
+    "Shadow order: large form shadows first, then fold shadows, then at most 5 small wrinkles per garment."
+   ]
+  ],
+  "moa": [
+   [
+    "두꺼운 천은 주름이 굵고 적게, 얇은 천은 가늘고 많게.",
+    "Thick fabric makes fewer, rounder folds; thin fabric makes more, finer folds.",
+    "Wool coat: 2-4 thick rounded folds; cotton shirt: many fine sharp folds; the difference must be obvious at a glance."
+   ],
+   [
+    "니트는 마름모 그림자로 보인다.",
+    "Knit shows soft diamond shadows.",
+    "The knit vest shows soft diamond-shaped shadow patches and ribbed edges, no sharp creases."
+   ],
+   [
+    "겹쳐 입기는 안쪽부터 — 셔츠, 조끼, 코트 순.",
+    "Layer from the inside out: shirt, vest, coat.",
+    "Layering order from the inside: shirt, then knit vest, then coat; the shirt collar sits on top of the vest, and the coat lies on top of both."
+   ]
+  ]
+ },
+ "weak": [
+  "옷마다 주름 개수를 숫자로 적었다",
+  "걷는 방향과 옷자락 방향을 짝지어 적었다",
+  "겹침 순서에서 깃이 어디 놓이는지 적었다"
+ ],
+ "baseline": [
+  [
+   "모든 인물은 20대 성인이다. 성인 비율(약 7두신)로 그린다.",
+   "All characters are adult women in their twenties, adult proportions of about 7 heads tall."
+  ],
+  [
+   "노출·속옷·몸에 비치는 옷, 특정 신체 부위 강조를 그리지 않는다.",
+   "No nudity, no underwear, no see-through clothing, no emphasis on specific body parts."
+  ],
+  [
+   "학교 교복과 학교 옷 이름을 쓰지 않는다. 치마는 무릎 길이 이상.",
+   "No school uniforms or school clothing; skirts at knee length or longer."
+  ],
+  [
+   "실존 인물·유명 캐릭터를 닮게 그리지 않는다. 그림 안에 글자·숫자·로고를 넣지 않는다.",
+   "Not resembling any real person or famous character; no text, numbers or logos in the image."
+  ]
+ ],
+ "chars": {
+  "haru": [
+   "하루",
+   "분홍 머리, 정수리 번 정확히 2개, 앞머리 가운데 남색 줄 1개, 큰 파란 눈",
+   "Haru: woman in her twenties, pink hair with EXACTLY TWO round buns on top and ONE navy streak in the center of the bangs, big blue eyes"
+  ],
+  "sia": [
+   "시아",
+   "긴 흑발, 머리 장식 없음, 회색 눈, 작은 은 귀걸이",
+   "Sia: woman in her twenties, long jet-black straight hair, no hair accessories, gray eyes, small silver earrings"
+  ],
+  "moa": [
+   "모아",
+   "긴 회갈색 머리, 흰 프릴 머리띠, 왼쪽 귀 위(화면 오른쪽) 흰 리본 1개, 호박색 눈",
+   "Moa: woman in her twenties, long ash-beige hair, white frilled headband, ONE white ribbon over her LEFT ear (viewer's right), amber eyes"
+  ]
+ },
+ "role": {
+  "haru": [
+   "형태",
+   "구조·비율·자리"
+  ],
+  "sia": [
+   "표현",
+   "빛·감정·움직임"
+  ],
+  "moa": [
+   "마감",
+   "소재·디테일·점검"
+  ]
+ },
+ "judging": {},
+ "comments": {},
+ "final": {},
+ "actual": {}
+}
