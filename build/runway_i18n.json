@@ -1,0 +1,308 @@
+{
+ "en": {
+  "short": "Structure-First Drawing Lab 01 · Wardrobe",
+  "theme": "fit · contact points · material · motion",
+  "stage": "a runway in front of the wardrobe",
+  "parts": [
+   "Part 2 Fit",
+   "Part 3 Material",
+   "Part 4 Motion"
+  ],
+  "rules": {
+   "haru": [
+    "Loose clothes fold by the amount of extra fabric.",
+    "Decide the contact points first: shoulders, elbows, waist.",
+    "Curve the hem along the body's volume."
+   ],
+   "sia": [
+    "The hem trails opposite to the walking direction.",
+    "Folds gather on the inside of bent joints.",
+    "Big shadows first; only a few small wrinkles at the end."
+   ],
+   "moa": [
+    "Thick fabric: few, thick folds. Thin fabric: many, fine folds.",
+    "Knit shows as diamond-shaped shadows.",
+    "Layer from the inside: shirt, vest, coat."
+   ]
+  },
+  "weak": [
+   "wrote the number of folds for each garment",
+   "paired the walking direction with the hem direction",
+   "wrote where the collar sits in the layering order"
+  ],
+  "outfit": {
+   "haru": "big white off-shoulder T-shirt and jeans",
+   "sia": "beige trench coat and navy skirt",
+   "moa": "shirt, knit vest and wool coat layered"
+  },
+  "comments": {
+   "x1": "Fixed features all match. Sia's outfit in Set 2 turned into a dress.",
+   "x2": "Moa's knit diamond shadows clearly came alive in Set 2 — that's where the reinforcement worked.",
+   "x3": "Walking direction and hem direction look natural in both sets.",
+   "teacher": "Once 'diamond shadows' became a visible result — 'a diamond pattern and ribbed edges on the vest' — the AI followed. The wrinkle count (5 or fewer) was ignored in both sets."
+  },
+  "actual": {
+   "s1_haru": "Big white off-shoulder T-shirt. The extra fabric drapes heavily from the shoulders",
+   "s1_sia": "The trench coat hem trails behind. A few too many small wrinkles",
+   "s1_moa": "Shirt, knit vest and wool coat layered. The knit pattern on the vest is flat",
+   "s2_haru": "Almost the same as Set 1. The hem curves around the hips",
+   "s2_sia": "A black dress came out instead of the navy skirt. The coat hem trails behind",
+   "s2_moa": "A clear diamond pattern on the vest. The shirt collar sits on top of the vest"
+  }
+ },
+ "zh": {
+  "short": "先看结构的绘画实验室 01 · 衣柜篇",
+  "theme": "合身度 · 接触点 · 材质 · 动作",
+  "stage": "衣柜前的T台",
+  "parts": [
+   "第2部 合身度",
+   "第3部 材质",
+   "第4部 动作"
+  ],
+  "rules": {
+   "haru": [
+    "宽松的衣服，多出多少布就出多少褶。",
+    "先定布料挂住的接触点：肩、肘、腰。",
+    "下摆顺着身体的体积弯曲。"
+   ],
+   "sia": [
+    "衣摆往行走方向的反方向拖。",
+    "弯曲关节的内侧聚集褶皱。",
+    "先画大阴影，小褶皱最后少量加。"
+   ],
+   "moa": [
+    "厚布褶皱粗而少，薄布细而多。",
+    "针织显出菱形阴影。",
+    "叠穿从里到外：衬衫、背心、外套。"
+   ]
+  },
+  "weak": [
+   "写出每件衣服的褶皱数量",
+   "把行走方向和衣摆方向配对写",
+   "写出叠穿顺序里领子的位置"
+  ],
+  "outfit": {
+   "haru": "滑落肩头的白色大T恤和牛仔裤",
+   "sia": "米色风衣和藏青裙子",
+   "moa": "衬衫·针织背心·羊毛大衣叠穿"
+  },
+  "comments": {
+   "x1": "固定特征全对。Sia第2组的服装变成了连衣裙。",
+   "x2": "Moa的针织菱形阴影在第2组明显出来了。这是加强版起作用的地方。",
+   "x3": "两组的行走方向和衣摆方向都很自然。",
+   "teacher": "把“菱形阴影”写成看得见的结果“背心上的菱形花纹和罗纹边”，AI就照做了。小褶皱数量（5个以下）两组都没遵守。"
+  },
+  "actual": {
+   "s1_haru": "滑落肩头的白色大T恤。多余的布从肩上大幅垂下",
+   "s1_sia": "风衣下摆往后拖。小褶皱稍多",
+   "s1_moa": "衬衫·针织背心·羊毛大衣叠穿。背心的针织花纹很平",
+   "s2_haru": "和第1组几乎一样。下摆绕着腰弯曲",
+   "s2_sia": "出来的是黑色连衣裙而不是藏青裙子。风衣下摆往后拖",
+   "s2_moa": "背心上出现了清楚的菱形花纹。衬衫领压在背心上"
+  }
+ },
+ "ja": {
+  "short": "構造からまず描く研究室 01 · クローゼット編",
+  "theme": "フィット · 接点 · 素材 · 動き",
+  "stage": "クローゼット前のランウェイ",
+  "parts": [
+   "第2部 フィット",
+   "第3部 素材",
+   "第4部 動き"
+  ],
+  "rules": {
+   "haru": [
+    "ゆったりした服は余った布の分だけしわができる。",
+    "布がかかる接点（肩・ひじ・腰）から決める。",
+    "すそは体のボリュームに沿って曲げる。"
+   ],
+   "sia": [
+    "歩く方向と逆にすそが引きずられる。",
+    "曲げた関節の内側にしわが集まる。",
+    "大きな影が先、細かいしわは最後に少しだけ。"
+   ],
+   "moa": [
+    "厚い布はしわが太く少なく、薄い布は細く多く。",
+    "ニットはひし形の影で見せる。",
+    "重ね着は内側から — シャツ、ベスト、コートの順。"
+   ]
+  },
+  "weak": [
+   "服ごとのしわの数を数字で書いた",
+   "歩く方向とすその方向を組にして書いた",
+   "重ね着の順で襟がどこに乗るかを書いた"
+  ],
+  "outfit": {
+   "haru": "肩がずり落ちる大きな白いTシャツとジーンズ",
+   "sia": "ベージュのトレンチコートと紺のスカート",
+   "moa": "シャツ・ニットベスト・ウールコートの重ね着"
+  },
+  "comments": {
+   "x1": "固定値はすべて合っています。シアの第2セットは衣装がワンピースに変わりました。",
+   "x2": "モアのニットのひし形の影が第2セットではっきり出ました。強化版が効いたところです。",
+   "x3": "歩く方向とすその方向は両セットとも自然です。",
+   "teacher": "「ひし形の影」を「ベストのひし形模様とリブの縁」という見える結果に書き換えたらAIが従いました。細かいしわの数（5本以下）は両セットとも守られませんでした。"
+  },
+  "actual": {
+   "s1_haru": "肩がずり落ちる大きな白いTシャツ。余った布が肩から大きく垂れる",
+   "s1_sia": "トレンチコートのすそが後ろに引きずられる。細かいしわはやや多め",
+   "s1_moa": "シャツ・ニットベスト・ウールコートの重ね着。ベストのニット模様は平坦",
+   "s2_haru": "第1セットとほぼ同じ。すそが腰を包むように曲がる",
+   "s2_sia": "紺のスカートではなく黒いワンピースが出た。コートのすそは後ろに引きずられる",
+   "s2_moa": "ベストにひし形模様がはっきり出た。シャツの襟がベストの上に乗る"
+  }
+ },
+ "ru": {
+  "short": "Лаборатория «Сначала структура» 01 · Гардероб",
+  "theme": "посадка · точки опоры · материал · движение",
+  "stage": "подиум перед гардеробом",
+  "parts": [
+   "Часть 2 Посадка",
+   "Часть 3 Материал",
+   "Часть 4 Движение"
+  ],
+  "rules": {
+   "haru": [
+    "У свободной одежды складок столько, сколько лишней ткани.",
+    "Сначала определить точки опоры: плечи, локти, талия.",
+    "Подол изгибается по объёму тела."
+   ],
+   "sia": [
+    "Подол тянется против направления шага.",
+    "Складки собираются с внутренней стороны согнутых суставов.",
+    "Сначала крупные тени, мелкие складки — в конце и немного."
+   ],
+   "moa": [
+    "Плотная ткань — складки толстые и редкие, тонкая — мелкие и частые.",
+    "Вязаное видно по ромбовидным теням.",
+    "Слои надеваются изнутри: рубашка, жилет, пальто."
+   ]
+  },
+  "weak": [
+   "записали число складок для каждой вещи",
+   "связали направление шага с направлением подола",
+   "записали, где лежит воротник в порядке слоёв"
+  ],
+  "outfit": {
+   "haru": "большая белая футболка, сползающая с плеч, и джинсы",
+   "sia": "бежевый тренч и тёмно-синяя юбка",
+   "moa": "рубашка, вязаный жилет и шерстяное пальто слоями"
+  },
+  "comments": {
+   "x1": "Постоянные черты все верны. У Сии в наборе 2 наряд стал платьем.",
+   "x2": "Ромбовидные тени на вязке Моа в наборе 2 заметно ожили — здесь усиление сработало.",
+   "x3": "Направление шага и подола в обоих наборах естественно.",
+   "teacher": "Когда «ромбовидные тени» переписали видимым результатом — «ромбы и резинка по краю жилета», — ИИ выполнил. Число мелких складок (не больше 5) не соблюдено в обоих наборах."
+  },
+  "actual": {
+   "s1_haru": "Большая белая футболка сползает с плеч. Лишняя ткань крупно свисает с плеч",
+   "s1_sia": "Подол тренча тянется назад. Мелких складок многовато",
+   "s1_moa": "Рубашка, вязаный жилет и пальто слоями. Узор вязки на жилете плоский",
+   "s2_haru": "Почти как набор 1. Подол огибает бёдра",
+   "s2_sia": "Вместо синей юбки вышло чёрное платье. Подол пальто тянется назад",
+   "s2_moa": "На жилете чёткий ромбовидный узор. Воротник рубашки лежит поверх жилета"
+  }
+ },
+ "uz": {
+  "short": "Tuzilmani chizish laboratoriyasi 01 · Kiyim javoni",
+  "theme": "kiyim o‘lchami · tayanch nuqtalar · material · harakat",
+  "stage": "kiyim javoni oldidagi podium",
+  "parts": [
+   "2-qism O‘lcham",
+   "3-qism Material",
+   "4-qism Harakat"
+  ],
+  "rules": {
+   "haru": [
+    "Keng kiyimda ortiqcha mato qancha bo‘lsa, shuncha burma bo‘ladi.",
+    "Avval mato ilinadigan nuqtalarni belgilang: yelka, tirsak, bel.",
+    "Etakni tana hajmi bo‘ylab egilgan qilib chizing."
+   ],
+   "sia": [
+    "Etak yurish yo‘nalishiga teskari tomonga sudraladi.",
+    "Bukilgan bo‘g‘imning ichki tomonida burmalar to‘planadi.",
+    "Avval katta soyalar, mayda burmalar oxirida va oz."
+   ],
+   "moa": [
+    "Qalin matoda burma qalin va kam, yupqada ingichka va ko‘p.",
+    "To‘qima romb shaklidagi soyalar bilan ko‘rinadi.",
+    "Qavatlab kiyish ichkaridan: ko‘ylak, nimcha, palto."
+   ]
+  },
+  "weak": [
+   "har bir kiyimdagi burmalar sonini yozdik",
+   "yurish yo‘nalishi bilan etak yo‘nalishini juftlab yozdik",
+   "qavatlar tartibida yoqa qayerda turishini yozdik"
+  ],
+  "outfit": {
+   "haru": "yelkadan sirg‘alib tushadigan katta oq futbolka va jinsi",
+   "sia": "bej trench palto va to‘q ko‘k yubka",
+   "moa": "ko‘ylak, to‘qilgan nimcha va jun palto qavatlab"
+  },
+  "comments": {
+   "x1": "O‘zgarmas belgilarning hammasi to‘g‘ri. Sianing 2-to‘plamdagi kiyimi ko‘ylakka aylandi.",
+   "x2": "Moaning to‘qimadagi romb soyalari 2-to‘plamda yaqqol jonlandi — kuchaytirish shu yerda ish berdi.",
+   "x3": "Ikkala to‘plamda ham yurish va etak yo‘nalishi tabiiy.",
+   "teacher": "«Romb soya»ni ko‘rinadigan natija — «nimchada romb naqsh va to‘qima chet» deb qayta yozganimizda AI bajardi. Mayda burmalar soni (5 tadan oshmasin) ikkala to‘plamda ham bajarilmadi."
+  },
+  "actual": {
+   "s1_haru": "Yelkadan sirg‘algan katta oq futbolka. Ortiqcha mato yelkadan katta osilib turibdi",
+   "s1_sia": "Trench palto etagi orqaga sudraladi. Mayda burmalar biroz ko‘p",
+   "s1_moa": "Ko‘ylak, nimcha va jun palto qavatlab. Nimchadagi to‘qima naqshi tekis",
+   "s2_haru": "1-to‘plam bilan deyarli bir xil. Etak sonni o‘rab egiladi",
+   "s2_sia": "To‘q ko‘k yubka o‘rniga qora ko‘ylak chiqdi. Palto etagi orqaga sudraladi",
+   "s2_moa": "Nimchada romb naqsh aniq chiqdi. Ko‘ylak yoqasi nimcha ustida"
+  }
+ },
+ "vi": {
+  "short": "Phòng thí nghiệm vẽ cấu trúc trước 01 · Tủ quần áo",
+  "theme": "độ vừa · điểm tựa · chất liệu · chuyển động",
+  "stage": "sàn diễn trước tủ quần áo",
+  "parts": [
+   "Phần 2 Độ vừa",
+   "Phần 3 Chất liệu",
+   "Phần 4 Chuyển động"
+  ],
+  "rules": {
+   "haru": [
+    "Áo rộng thì vải thừa bao nhiêu, nếp gấp bấy nhiêu.",
+    "Xác định điểm vải vắt vào trước: vai, khuỷu tay, eo.",
+    "Vẽ gấu áo cong theo khối cơ thể."
+   ],
+   "sia": [
+    "Vạt áo kéo ngược hướng bước đi.",
+    "Nếp gấp dồn vào phía trong khớp gập.",
+    "Bóng lớn trước, nếp nhỏ để cuối và ít thôi."
+   ],
+   "moa": [
+    "Vải dày nếp to và ít, vải mỏng nếp mảnh và nhiều.",
+    "Đồ len hiện ra bằng bóng hình thoi.",
+    "Mặc nhiều lớp từ trong ra: sơ mi, gile, áo khoác."
+   ]
+  },
+  "weak": [
+   "ghi số nếp gấp cho từng món đồ",
+   "ghép hướng bước đi với hướng vạt áo",
+   "ghi vị trí cổ áo trong thứ tự các lớp"
+  ],
+  "outfit": {
+   "haru": "áo phông trắng rộng trễ vai và quần jean",
+   "sia": "áo trench be và váy xanh navy",
+   "moa": "sơ mi, gile len và áo khoác dạ mặc chồng"
+  },
+  "comments": {
+   "x1": "Đặc điểm cố định đều đúng. Trang phục của Sia ở bộ 2 thành váy liền.",
+   "x2": "Bóng hình thoi trên áo len của Moa hiện rõ ở bộ 2 — đây là chỗ bản tăng cường phát huy.",
+   "x3": "Hướng bước đi và hướng vạt áo đều tự nhiên ở cả hai bộ.",
+   "teacher": "Khi viết “bóng hình thoi” thành kết quả nhìn thấy được — “họa tiết thoi và viền bo len trên gile” — AI đã làm theo. Số nếp nhỏ (không quá 5) thì cả hai bộ đều không giữ."
+  },
+  "actual": {
+   "s1_haru": "Áo phông trắng rộng trễ vai. Vải thừa rủ nhiều từ vai",
+   "s1_sia": "Vạt trench kéo về phía sau. Nếp nhỏ hơi nhiều",
+   "s1_moa": "Sơ mi, gile len, áo dạ mặc chồng. Họa tiết len trên gile còn phẳng",
+   "s2_haru": "Gần như bộ 1. Gấu áo cong ôm quanh hông",
+   "s2_sia": "Ra váy liền đen thay vì váy navy. Vạt áo kéo về sau",
+   "s2_moa": "Gile có họa tiết thoi rõ. Cổ sơ mi nằm trên gile"
+  }
+ }
+}
