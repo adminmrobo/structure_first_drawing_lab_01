@@ -43,11 +43,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <title>结构先画 研究室 01 · 衣柜篇 第3部分——面料感——柔软的布、硬挺的布</title>
 <meta name="description" content="针织、衬衫、大衣等面料不同，褶皱的间距、折角和留下的痕迹也不同。我们通过实验看厚度与硬挺度、习惯性褶皱以及叠穿。">
 <meta property="og:type" content="article"><meta property="og:title" content="结构先画 研究室 01 · 衣柜篇 第3部分——面料感——柔软的布、硬挺的布"><meta property="og:description" content="针织、衬衫、大衣等面料不同，褶皱的间距、折角和留下的痕迹也不同。我们通过实验看厚度与硬挺度、习惯性褶皱以及叠穿。">
-<meta property="og:image" content="https://adminmrobo.github.io/structure_first_drawing_lab_01/assets/og/og_03.jpg"><meta property="og:url" content="https://adminmrobo.github.io/structure_first_drawing_lab_01/03_material.html"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://adminmrobo.github.io/structure_first_drawing_lab_01/assets/og/og_03.jpg"><meta property="og:url" content="https://adminmrobo.github.io/structure_first_drawing_lab_01/03_material.zh.html"><meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Ahn Sangsun">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
+
 
 
 
@@ -79,7 +80,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b>厚了两倍，间距却没有翻倍，只有1.68倍！难怪大衣的褶皱又粗又少。</div></div></div></div><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>这里停一下也没关系。公式看不懂就跳过，直接按下面的实验来。数字由实验替你算。</div></div></div>
 <div class="pair"><div class="box"><h4>用日常来比喻</h4><p>薄塑料袋揉皱后会布满细小褶皱，厚皮包则只会出现几道大的弯曲。</p></div><div class="box ml"><h4>在绘画·VFX 现场</h4><p>材料力学中，就是这样计算薄板的褶皱间距的。3D 服装软件中提高“厚度”和“抗弯刚度”的值，褶皱会变粗、变少，也是同一个原理。</p></div></div>
 <div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>把针织的厚度加倍，褶皱间距会怎样？</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>加倍！因为是成比例的！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>是成比例，但是3/4次方。点这个看看——厚度条调到2。</div></div><div class="line r"><img src="assets/chars/moa_e10.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>厚度为2时，间距变为1.68倍，褶皱从10条减少到6条。</div></div></div>
-<div class="panel"><div class="ph"><b>실험 3-1</b><small>천 두께를 바꿔 보세요 · 같은 폭을 양쪽에서 밀어 생긴 주름</small></div><div id="pp-p3_wave" data-panel="p3_wave"></div><div class="ctrl"><label>厚度（倍） <input type="range" min="1" max="4" step="0.5" value="1" aria-label="厚度"></label><button type="button" data-t="knit" class="on">针织</button><button type="button" data-t="shirt">衬衫</button><button type="button" data-t="coat">羊毛大衣</button></div><div class="readout" aria-live="polite"></div></div>
+<div class="panel"><div class="ph"><b>实验 3-1</b><small>改变布的厚度看看 · 从两侧按同样宽度推压后产生的褶皱</small></div><div id="pp-p3_wave" data-panel="p3_wave"></div><div class="ctrl"><label>厚度（倍） <input type="range" min="1" max="4" step="0.5" value="1" aria-label="厚度"></label><button type="button" data-t="knit" class="on">针织</button><button type="button" data-t="shirt">衬衫</button><button type="button" data-t="coat">羊毛大衣</button></div><div class="readout" aria-live="polite"></div></div>
 <div class="solve"><h4>解读</h4><p>厚度2倍时间距约1.68倍，3倍时约2.28倍。以宽30cm为基准，褶皱数从10条变为6条再变为4条。</p><p>所以大衣画成几条粗褶皱，针织和T恤则画成多条细褶皱。</p><p>工作中，在服装设定表上写明“薄 · 普通 · 厚”，并据此调整褶皱的数量。</p></div>
 <figure class="art " data-img="p3_moa_knit_vs_coat"><img src="assets/img/p3_moa_knit_vs_coat.webp" alt="与手臂弯曲相同姿势的莫雅，左侧穿针织开衫（有多道细褶），右侧穿厚羊毛大衣（几道粗褶）的对比图" loading="lazy" decoding="async"><figcaption>与手臂弯曲相同姿势的莫雅，左侧穿针织开衫（有多道细褶），右侧穿厚羊毛大衣（几道粗褶）的对比图</figcaption></figure>
 <div class="solve"><h4>AI 的结果，直接用可以吗？</h4><p>AI 生成的厚羊毛大衣上细褶很密。这需要修改吗？</p><details class="code"><summary>查看答案</summary><p>厚布料的褶皱应粗而少。可以像 “thick heavy wool coat with a few broad soft folds” 这样同时写上厚度与褶皱粗细，再请求一次。</p></details></div>
