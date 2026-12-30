@@ -68,6 +68,8 @@
 ## 작성 방침
 이 사이트의 최종 작성 방침은 `docs/WRITING_POLICY.md`에 있습니다.
 
+- 인형으로 직접 돌려 보기: 1·2·4부 끝에 그 부의 자세나 표정을 한 일곱 인형을 두고 [캐릭터 엔진](https://adminmrobo.github.io/drawing_lab_engine_part01/)의 같은 장면으로 연결합니다(한국어판). 자료 `build/dolls.json`, 그림 `assets/dolls/`, 넣는 코드 `build/add_dolls.py`
+
 ## 빌드와 점검
 ```
 python3 build/build.py          # 페이지 만들기 (assets/panels.js는 build/js_*.js를 이어 붙여 만든다)
