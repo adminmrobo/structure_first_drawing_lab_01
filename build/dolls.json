@@ -52,7 +52,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "A doll drawn with only the main folds. Almost no small wrinkles were added.",
+    "Switch the view to \"Contact\" and look for places where big folds could start."
+   ],
+   "zh": [
+    "只保留主要大褶皱的人偶，几乎没有加细小皱纹。",
+    "切换到“接触点”视图，找出大褶皱可能开始的地方。"
+   ],
+   "ja": [
+    "しわを大きなものだけに減らして描いた人形です。細かいしわはほとんど入れていません。",
+    "表示を「接点」に変えて、大きなしわが始まりそうな所を探してください。"
+   ],
+   "uz": [
+    "Faqat asosiy burmalar chizilgan qoʻgʻirchoq. Mayda ajinlar deyarli qoʻshilmagan.",
+    "Koʻrinishni «Tegish joyi»ga oʻtkazib, katta burma boshlanishi mumkin boʻlgan joylarni toping."
+   ],
+   "ru": [
+    "Кукла только с крупными складками. Мелких почти нет.",
+    "Включите вид «Касание» и найдите места, где могли бы начаться крупные складки."
+   ],
+   "vi": [
+    "Búp bê chỉ vẽ các nếp gấp lớn. Hầu như không thêm nếp nhăn nhỏ.",
+    "Chuyển sang chế độ \"Điểm chạm\" và tìm chỗ nếp gấp lớn có thể bắt đầu."
+   ]
+  }
  },
  "02_fit.html": {
   "see": "옷이 몸에 닿는 곳은 붉은색, 떠 있는 곳은 노란색과 푸른색입니다. 헐렁한 옷일수록 푸른 곳이 넓습니다.",
@@ -107,7 +133,33 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Red shows where clothes touch the body; yellow and blue show where they float. The looser the clothes, the larger the blue area.",
+    "Increase and decrease \"Looseness\" in the Clothes panel and see how the red areas change."
+   ],
+   "zh": [
+    "红色是衣服贴身处，黄色和蓝色是离开处。衣服越宽松，蓝色区域越大。",
+    "在服装面板增减“松量”，看红色区域如何变化。"
+   ],
+   "ja": [
+    "服が体に触れる所は赤、浮いている所は黄色と青です。ゆったりした服ほど青い所が広くなります。",
+    "服の操作パネルで「ゆとり」を増減し、赤い所がどう変わるか見てください。"
+   ],
+   "uz": [
+    "Kiyim tanaga tegadigan joy qizil, tegmaydigani sariq va koʻk. Kiyim qancha keng boʻlsa, koʻk joy shuncha katta.",
+    "Kiyim panelida «Kenglik»ni oshirib-kamaytirib, qizil joylar qanday oʻzgarishini koʻring."
+   ],
+   "ru": [
+    "Красным показано, где одежда касается тела, жёлтым и синим — где отстаёт. Чем свободнее одежда, тем больше синего.",
+    "Меняйте «Свободу» на панели одежды и смотрите, как меняется красное."
+   ],
+   "vi": [
+    "Chỗ áo chạm người màu đỏ, chỗ hở màu vàng và xanh. Áo càng rộng thì vùng xanh càng lớn.",
+    "Tăng giảm \"Độ rộng\" trong bảng trang phục và xem vùng đỏ thay đổi ra sao."
+   ]
+  }
  },
  "04_motion.html": {
   "see": "걷는 자세의 옷입니다. 붉은 곳은 몸에 닿는 곳이고, 치마는 아래로 갈수록 몸에서 떨어져 푸른색이 됩니다.",
@@ -162,6 +214,32 @@
     "w": 270,
     "h": 360
    }
-  ]
+  ],
+  "tr": {
+   "en": [
+    "Clothes in a walking pose. Red marks where they touch; the skirt moves away from the body toward the hem and turns blue.",
+    "Play the \"Walking\" motion and see which way the skirt moves when a leg comes forward."
+   ],
+   "zh": [
+    "行走姿势的衣服。红色是贴身处，裙子越往下离身体越远，变成蓝色。",
+    "播放“行走”动作，看腿迈出时裙子朝哪边移动。"
+   ],
+   "ja": [
+    "歩くポーズの服です。赤い所は体に触れる所で、スカートは下へ行くほど体から離れて青くなります。",
+    "動きで「歩く」を再生し、足が前へ出るときスカートがどちらへ動くか見てください。"
+   ],
+   "uz": [
+    "Yurish pozasidagi kiyim. Qizil — tanaga tegadigan joy; yubka pastga qarab tanadan uzoqlashib, koʻkaradi.",
+    "«Yurish» harakatini ijro etib, oyoq oldinga chiqqanda yubka qayoqqa siljishini koʻring."
+   ],
+   "ru": [
+    "Одежда при ходьбе. Красное — касание; юбка к низу отходит от тела и становится синей.",
+    "Запустите движение «Ходьба» и посмотрите, куда движется юбка, когда нога идёт вперёд."
+   ],
+   "vi": [
+    "Trang phục ở tư thế đi. Chỗ đỏ là nơi chạm người; váy càng xuống dưới càng xa thân nên chuyển xanh.",
+    "Phát chuyển động \"Đi bộ\" và xem khi chân bước lên thì váy chuyển về phía nào."
+   ]
+  }
  }
 }
