@@ -15,7 +15,7 @@ function noteOf(h){var n=h.parentNode&&h.parentNode.querySelector('.ph small');r
 function canvasOf(h,W,H,mw){h.innerHTML='';var c=document.createElement('canvas');c.width=W;c.height=H;c.style.width='100%';c.style.maxWidth=(mw||W*1.2)+'px';c.style.margin='0 auto';c.style.height='auto';c.style.display='block';c.style.borderRadius='10px';c.setAttribute('role','img');c.setAttribute('aria-label','Рисунок эксперимента: '+noteOf(h));h.appendChild(c);return c;}
 function out(h){return h.parentNode.querySelector('.readout');}
 function ctl(h){return h.parentNode.querySelector('.ctrl');}
-function f2(v,d){d=d==null?2:d;if(d===0)return String(Math.round(v));var m=Math.pow(10,d);var s=(Math.round(v*m)/m).toFixed(d);s=s.replace(/\.?0+$/,'');if(s==='-0')s='0';return s;}
+function f2(v,d){d=d==null?2:d;if(d===0)return String(Math.round(v));var m=Math.pow(10,d);var s=(Math.round(v*m)/m).toFixed(d);s=s.replace(/\.?0+$/,'');if(s==='-0')s='0';return s.replace('.',',');}
 function num(v,d){return v<0?'−'+f2(-v,d):f2(v,d);}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function lerp(a,b,t){return a+(b-a)*t;}
@@ -252,9 +252,9 @@ P.p1_blur=function(h){var c=ctl(h),inp=c.querySelector('input[type=range]'),chk=
     function shape(x0,rad,label){var wpx=rad*0.35*PX,R=rad*PX/2+20;var cx=x0+110,y0=50,y1=230;
       for(var x=cx-R;x<=cx+R;x++){var u=(x-cx)/R;if(Math.abs(u)>1)continue;var nx=u;var lam=-0.6*nx+0.8*Math.sqrt(1-nx*nx);var term=0.15;var dist=(lam-term);var soft=wpx/R;var t=clamp(0.5+dist/(soft+0.001),0,1);
         for(var y=y0;y<y1;y+=2){var base=chk.checked?lerp(1,0.86,(y-y0)/(y1-y0)):1;var v=lerp(0.55,1,t)*base;ctx.fillStyle=rgb([212*v,180*v,138*v]);ctx.fillRect(x,y,1.2,2);}}
-      ctx.strokeStyle='#2a2230';ctx.lineWidth=2;ctx.strokeRect(cx-R,y0,2*R,y1-y0);ctx.fillStyle='#16212b';ctx.font='13px '+KFONT;ctx.textAlign='center';ctx.fillText(label+' · Размытая ширина '+f2(rad*0.35,2)+'cm',cx,y1+22);}
+      ctx.strokeStyle='#2a2230';ctx.lineWidth=2;ctx.strokeRect(cx-R,y0,2*R,y1-y0);ctx.fillStyle='#16212b';ctx.font='13px '+KFONT;ctx.textAlign='center';ctx.fillText(label+' · Размытая ширина '+f2(rad*0.35,2)+' см',cx,y1+22);}
     shape(10,1,'Острая складка (радиус 1)');shape(270,r,'Радиус '+r);
-    out(h).innerHTML='Полупрозрачная ширина = '+r+' × 0.35 = <b>'+f2(w,2)+'см</b> (относительно левой стороны, 0,35 см <b>'+f2(w/0.35,1)+'раза</b>)'+(chk.checked?' · Градиент фона ещё раз подчёркивает объём по вертикали.':'');}
+    out(h).innerHTML='Полупрозрачная ширина = '+r+' × 0.35 = <b>'+f2(w,2)+'см</b> (относительно левой стороны, 0,35 см <b>'+f2(w/0.35,1)+' раза</b>)'+(chk.checked?' · Градиент фона ещё раз подчёркивает объём по вертикали.':'');}
   onIn(inp,draw);chk.addEventListener('change',draw);draw();};
 
 /* ===================== 2부 ===================== */
@@ -288,7 +288,7 @@ P.p2_hem=function(h){var c=ctl(h),inp=c.querySelector('input'),body='mid',W=540,
     el('path',{d:'M'+(x0+4)+','+y0+' L'+px+','+py+' L'+(x0+4+d*S*0.15)+','+hy,fill:'none',stroke:C.teal,'stroke-width':4,'stroke-linejoin':'round'},s);
     el('line',{x1:x0+4,y1:y0,x2:x0+4,y2:yb,stroke:'#b9c0ca','stroke-dasharray':'5 5','stroke-width':2},s);
     el('line',{x1:x0+20,y1:yb,x2:x0+120,y2:yb,stroke:C.muted,'stroke-width':1.5},s);el('line',{x1:x0+20,y1:hy,x2:x0+120,y2:hy,stroke:C.orange,'stroke-width':1.5},s);
-    if(rise>0.2)arrow(s,x0+110,yb,x0+110,hy+4,C.orange,2);ktxt(s,x0+126,(yb+hy)/2+4,'Подол '+f2(rise,2)+'cm ↑',{size:13,fill:C.orange,weight:700});
+    if(rise>0.2)arrow(s,x0+110,yb,x0+110,hy+4,C.orange,2);ktxt(s,x0+126,(yb+hy)/2+4,'Подол '+f2(rise,2)+' см ↑',{size:13,fill:C.orange,weight:700});
     if(d>0){dot2(s,px,py,7);ktxt(s,px+12,py-8,'Новая точка контакта',{size:12,fill:SH.hot});foldLine(s,'M'+px+','+(py+8)+' Q'+(px-6)+','+(py+50)+' '+(px-10)+','+(py+90),C.purple,2);}
     ktxt(s,20,24,'Сечение сбоку · от плеча до подола 30 см',{size:12.5,fill:C.ink});
     out(h).innerHTML='2 × √(15² + '+d+'²) − 30 = <b>'+f2(rise,2)+'см вверх · '+({slim:'Худощавое телосложение: точек касания мало, поэтому провисающих складок немного',mid:'Среднее телосложение: провисающие складки под выступающими местами',muscle:'Мускулистый тип: точки контакта — грудные мышцы и плечи, излишек ткани скапливается на талии'})[body];}
@@ -319,8 +319,8 @@ P.p3_wave=function(h){var c=ctl(h),inp=c.querySelector('input'),W=540,H=320;
     el('path',{d:d,fill:'none',stroke:SH.ink,'stroke-width':2},s);el('path',{d:d2,fill:'none',stroke:SH.ink,'stroke-width':2},s);
     arrow(s,6,160,26,160,C.purple,3);arrow(s,534,160,514,160,C.purple,3);
     for(var k=0;k<=Math.floor(n);k++){var xx=x0+k*lam*S;if(xx>x1)break;el('line',{x1:xx,y1:250,x2:xx,y2:262,stroke:C.teal,'stroke-width':2},s);}
-    el('line',{x1:x0,y1:256,x2:x1,y2:256,stroke:C.teal,'stroke-width':1.5},s);ktxt(s,270,284,'Ширина 30 см · шаг складок '+f2(lam,2)+'cm',{size:13,anchor:'middle',fill:C.ink});
-    out(h).innerHTML='Толщина <b>'+t+'раза</b> → интервал = 3 × '+t+'^(3/4) = <b>'+f2(lam,2)+'cm</b>('+f2(Math.pow(t,0.75),2)+'раза) · на ширине 30 см примерно <b>'+Math.round(n)+'</b> шт.';}
+    el('line',{x1:x0,y1:256,x2:x1,y2:256,stroke:C.teal,'stroke-width':1.5},s);ktxt(s,270,284,'Ширина 30 см · шаг складок '+f2(lam,2)+' см',{size:13,anchor:'middle',fill:C.ink});
+    out(h).innerHTML='Толщина <b>'+t+' раза</b> → интервал = 3 × '+t+'^(3/4) = <b>'+f2(lam,2)+' см</b> ('+f2(Math.pow(t,0.75),2)+' раза) · на ширине 30 см примерно <b>'+Math.round(n)+'</b> шт.';}
   onIn(inp,draw);draw();};
 
 P.p3_diamond=function(h){var inp=ctl(h).querySelector('input'),W=300,H=220;var cv=canvasOf(h,W,H,520),ctx=cv.getContext('2d');
@@ -373,7 +373,7 @@ P.p4_skirt=function(h){var c=ctl(h),ins=c.querySelectorAll('input[type=range]'),
     for(var k=0;k<6;k++){var t2=k/5;var x0=lerp(cx-10,front-4,t2),y0=hemY-26;var ang=chk.checked?lerp(-0.25,0.45,t2):lerp(0.45,-0.25,t2);el('line',{x1:x0,y1:y0,x2:x0+Math.sin(ang)*22,y2:y0+Math.cos(ang)*22,stroke:'#f4f2ee','stroke-width':3},s);}
     if(v>0)[0,1,2].forEach(function(k){arrow(s,cx+150,hemY-60+k*20,cx+110,hemY-60+k*20+6,'#9fb4d8',2);});ktxt(s,cx+120,hemY-80,'Воздух',{size:12,fill:'#5f7fb8'});
     arrow(s,40,40,100,40,C.ink,2);ktxt(s,40,30,'Направление ходьбы',{size:12});
-    out(h).innerHTML='Подъём = 2 × '+v+'² = <b>'+f2(lift,1)+'cm</b>'+(v>0?' · Подол идёт волной назад.':' · Если стоять, ложится прямо.')+(chk.checked?' Оборка следует направлению, в котором расходится юбка.':' <span class="alert">Оборки наклонены против расклёша — выглядит странно.</span>');}
+    out(h).innerHTML='Подъём = 2 × '+v+'² = <b>'+f2(lift,1)+' см</b>'+(v>0?' · Подол идёт волной назад.':' · Если стоять, ложится прямо.')+(chk.checked?' Оборка следует направлению, в котором расходится юбка.':' <span class="alert">Оборки наклонены против расклёша — выглядит странно.</span>');}
   ins.forEach(function(i){onIn(i,draw);});chk.addEventListener('change',draw);draw();};
 
 P.p4_pleats=function(h){var c=ctl(h),inp=c.querySelector('input'),mode='side',W=540,H=420;seg(h,'button',function(b){mode=b.dataset.m;draw();});
@@ -406,7 +406,7 @@ P.p4_bend=function(h){var ins=ctl(h).querySelectorAll('input'),W=540,H=380;
     if(th>10){foldLine(s,'M'+(jx-70)+','+(jy+r-4)+' L'+(jx-6)+','+(jy+r-2),'#9aa0b4',1.6);foldLine(s,'M'+(jx+40*Math.cos(-a))+','+(jy+40*Math.sin(-a)+r-4)+' L'+(jx+6)+','+(jy+r-2),'#9aa0b4',1.6);}
     el('path',{d:'M'+(jx-r)+','+jy+' A'+r+','+r+' 0 0 0 '+(jx+r*Math.cos(Math.PI/2-a)*0+r*Math.sin(a)*0+r)+','+jy,fill:'none'},s);
     ktxt(s,40,jy-r-40,'Внутри: количество складок сбора '+nG+'Строка',{size:13,fill:C.teal,weight:700});ktxt(s,40,jy+r+30,'Снаружи: натяжение к суставу',{size:13,fill:C.purple,weight:700});
-    out(h).innerHTML='Разница в длине = '+T+' × '+f2(rad(th),3)+' = <b>'+f2(diff,1)+'cm</b>'+(th===0?' — если выпрямить, разницы не будет.':' — ткань остаётся внутри, а снаружи её не хватает, поэтому натянуто.');}
+    out(h).innerHTML='Разница в длине = '+T+' × '+f2(rad(th),3)+' = <b>'+f2(diff,1)+' см</b>'+(th===0?' — если выпрямить, разницы не будет.':' — ткань остаётся внутри, а снаружи её не хватает, поэтому натянуто.');}
   ins.forEach(function(i){onIn(i,draw);});draw();};
 
 P.p4_props=function(h){var cks=ctl(h).querySelectorAll('input'),W=520,H=460;
@@ -502,7 +502,7 @@ var MATP={knit:[1.5,1,'Трикотаж'],jersey:[1.2,1,'Джерси'],shirt:[1
 function fitting(){var S=document.getElementById('fitting');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var touched=false;
   function upd(){var body=+q('body').value,vol=+q('vol').value,cloth=+q('cloth').value,mat=q('mat').value,pose=q('pose').value;var ease=(cloth-body)/body*100;
     var rise=2*Math.sqrt(225+vol*vol)-30+(pose==='up'?3:0);var m=MATP[mat];var contacts={stand:3,up:4,cross:5}[pose]+(vol>=5?1:0);var folds=Math.max(0,contacts*m[0]*clamp(0.4+Math.max(0,ease)/40,0.4,1.4));var thick=3*Math.pow(m[1],0.75);
-    board(S.querySelector('.board'),[['Припуск на свободу',f2(ease,1)+'%',ease>=0],['Подол поднимается',f2(rise,1)+'cm',rise<6],['Ожидаемое количество складок',f2(folds,1)+'шт.',folds>0],['Шаг складок',f2(thick,1)+'cm',true]]);
+    board(S.querySelector('.board'),[['Припуск на свободу',f2(ease,1)+'%',ease>=0],['Подол поднимается',f2(rise,1)+' см',rise<6],['Ожидаемое количество складок',f2(folds,1)+'шт.',folds>0],['Шаг складок',f2(thick,1)+' см',true]]);
     var s=el('svg',{viewBox:'0 0 360 300',role:'img','aria-label':'Вид при примерке'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:300,fill:'#fbfcfd'},s);
     var T=torso(s,{cx:180,top:pose==='up'?150:110,k:0.62,pose:pose==='cross'?'cross':pose,loose:clamp(ease/10,0,4),hemUp:rise*4,col:mat==='coat'?'#c49a6c':mat==='knit'?'#D4B48A':'#fbfbfd',hair:'#E9909A',len:200});
     var nF=Math.round(folds);for(var i=0;i<nF;i++){var x=180-T.hip+10+i*(2*T.hip-20)/Math.max(1,nF-1);foldLine(s,'M'+x+','+(T.top+40)+' q'+(i%2?5:-5)+','+(60)+' 0,'+(T.y2-T.top-50),C.purple,mat==='coat'?3.2:1.8);}
