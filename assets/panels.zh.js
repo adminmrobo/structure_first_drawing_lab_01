@@ -195,8 +195,8 @@ function arrow(s,x1,y1,x2,y2,col,w){col=col||C.purple;var a=Math.atan2(y2-y1,x2-
 function foldLine(s,d,col,w,op){return el('path',{d:d,fill:'none',stroke:col||SH.fold,'stroke-width':w||2,'stroke-linecap':'round',opacity:op==null?1:op},s);}
 
 /* ===================== 1부 ===================== */
-var FOLDS1=[[9,'聚拢','M150,250 Q170,262 186,250 M146,266 Q168,280 190,266 M150,282 Q170,292 186,284'],[7,'牵拉','M330,96 Q300,150 268,200'],[5,'Sagging','M230,300 Q236,340 228,382 M290,300 Q286,342 294,382'],
- [3,'聚拢','M366,250 Q352,262 336,252 M370,268 Q350,280 334,268'],[2,'Sagging','M200,384 Q214,372 228,386'],[1,'牵拉','M190,100 Q210,140 236,170'],[1,'Sagging','M330,330 Q332,356 326,380'],[1,'聚拢','M246,120 Q256,128 270,120'],[0.5,'Sagging','M210,220 Q214,240 210,262'],[0.5,'牵拉','M300,250 Q306,232 316,220']];
+var FOLDS1=[[9,'聚拢','M150,250 Q170,262 186,250 M146,266 Q168,280 190,266 M150,282 Q170,292 186,284'],[7,'牵拉','M330,96 Q300,150 268,200'],[5,'下垂','M230,300 Q236,340 228,382 M290,300 Q286,342 294,382'],
+ [3,'聚拢','M366,250 Q352,262 336,252 M370,268 Q350,280 334,268'],[2,'下垂','M200,384 Q214,372 228,386'],[1,'牵拉','M190,100 Q210,140 236,170'],[1,'下垂','M330,330 Q332,356 326,380'],[1,'聚拢','M246,120 Q256,128 270,120'],[0.5,'下垂','M210,220 Q214,240 210,262'],[0.5,'牵拉','M300,250 Q306,232 316,220']];
 P.p1_rank=function(h){var inp=ctl(h).querySelector('input'),W=560,H=420;var tot=FOLDS1.reduce(function(a,f){return a+f[0];},0);
   function draw(){var k=+inp.value;var s=svgOf(h,W,H);el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     // 카디건 몸판
@@ -206,11 +206,11 @@ P.p1_rank=function(h){var inp=ctl(h).querySelector('input'),W=560,H=420;var tot=
     el('path',{d:'M236,62 L260,170 L284,62',fill:'#fbfbfd',stroke:SH.ink,'stroke-width':2},s);
     var sum=0;FOLDS1.forEach(function(f,i){var on=i<k;if(on)sum+=f[0];foldLine(s,f[2],on?C.teal:'#b7a58a',on?1.2+f[0]*0.55:1.2,on?1:0.55);});
     // 막대
-    var bx=410,bw=80;ktxt(s,bx,24,'Fold strength (largest first)',{size:12.5,fill:C.ink,weight:700});
+    var bx=410,bw=80;ktxt(s,bx,24,'褶皱计数（按大小）',{size:12.5,fill:C.ink,weight:700});
     FOLDS1.forEach(function(f,i){var on=i<k;el('rect',{x:bx,y:34+i*30,width:f[0]/9*bw,height:18,rx:3,fill:on?C.teal:'#dfe4ea'},s);ktxt(s,bx+f[0]/9*bw+4,48+i*30,f2(f[0],1)+' '+f[1],{size:11.5,fill:on?C.ink:C.muted});});
     var pct=sum/tot*100;el('rect',{x:20,y:400,width:380,height:10,rx:5,fill:'#e3e8ee'},s);el('rect',{x:20,y:400,width:380*pct/100,height:10,rx:5,fill:C.orange},s);
-    ktxt(s,20,392,'Captured ratio '+f2(pct,0)+'%',{size:13,fill:C.ink,weight:700});
-    out(h).innerHTML='Largest <b>'+k+'</b>个的强度之和 '+f2(sum,1)+' ÷ 总量 '+tot+' = <b>'+f2(pct,1)+'%</b>'+(k===3?' — 包含聚拢、牵拉、下垂三种类型。':'')+(pct>=95?' 其余几乎只是装饰。':'');}
+    ktxt(s,20,392,'褶皱占比 '+f2(pct,0)+'%',{size:13,fill:C.ink,weight:700});
+    out(h).innerHTML='大的 <b>'+k+'</b>个的强度之和 '+f2(sum,1)+' ÷ 总量 '+tot+' = <b>'+f2(pct,1)+'%</b>'+(k===3?' — 包含聚拢、牵拉、下垂三种类型。':'')+(pct>=95?' 其余几乎只是装饰。':'');}
   onIn(inp,draw);draw();};
 
 P.p1_detail=function(h){var inp=ctl(h).querySelector('input'),mode='anime',W=560,H=400;var RANGE={simple:[1,3,'简约风'],anime:[3,6,'动漫风'],real:[6,9,'写实风']};
@@ -227,7 +227,7 @@ P.p1_detail=function(h){var inp=ctl(h).querySelector('input'),mode='anime',W=560
     if(n>=7){foldLine(s,'M260,84 L260,236','#b5ae9e',1.2);foldLine(s,'M188,140 L182,236 M332,140 L338,236','#b5ae9e',1.2);}
     var r=RANGE[mode],st=n<r[0]?'塑料感（太少）':n>r[1]?'像是临摹的感觉（太多）':'合适';
     ktxt(s,20,30,r[2]+' 合适区间 '+r[0]+'~'+r[1],{size:13,fill:C.ink,weight:700});
-    out(h).innerHTML='Amount of information <b>'+n+'</b> · 百褶裙线 '+pleats+'Line → '+r[2]+' 基准 <b>'+st+'</b>'+(n<=3?' · 去掉腰部鼓起的线条，衣服看起来贴身，裙子也呈一整块。':'')+(n>=7?' · 连缝线都能看到。':'');}
+    out(h).innerHTML='信息量 <b>'+n+'</b> · 百褶裙线 '+pleats+'线 → '+r[2]+' 基准 <b>'+st+'</b>'+(n<=3?' · 去掉腰部鼓起的线条，衣服看起来贴身，裙子也呈一整块。':'')+(n>=7?' · 连缝线都能看到。':'');}
   onIn(inp,draw);draw();};
 
 P.p1_order=function(h){var W=520,H=420;var done=[],warn='';
@@ -244,7 +244,7 @@ P.p1_order=function(h){var W=520,H=420;var done=[],warn='';
     if(on(4)){el('path',{d:'M200,150 Q220,140 236,150',fill:'none',stroke:'#fff7e8','stroke-width':4,opacity:.9},s);}
     var order=done.every(function(v,i){return v===i;});
     ktxt(s,20,30,'堆叠顺序：'+(done.length?done.map(function(v){return ['①','②','③','④','⑤'][v];}).join(' → '):'（尚无）'),{size:13,fill:order?C.ink:C.red,weight:700});
-    out(h).innerHTML=(warn?'<span class="alert">'+warn+'</span> ':'')+(done.length===5&&order?'<b>五个阶段完成！</b> 小阴影一层层叠加在宽阔阴影之上。':done.length===5?'Finished, but the steps got mixed up. Press \'From the start\' and try again in order.':'请点击下一步。');}
+    out(h).innerHTML=(warn?'<span class="alert">'+warn+'</span> ':'')+(done.length===5&&order?'<b>五个阶段完成！</b> 小阴影一层层叠加在宽阔阴影之上。':done.length===5?'已完成，但顺序混乱。请点击“从头开始”，按顺序重新操作。':'请点击下一步。');}
   draw();};
 
 P.p1_blur=function(h){var c=ctl(h),inp=c.querySelector('input[type=range]'),chk=c.querySelector('input[type=checkbox]'),W=520,H=300;var cv=canvasOf(h,W,H),ctx=cv.getContext('2d');
@@ -254,7 +254,7 @@ P.p1_blur=function(h){var c=ctl(h),inp=c.querySelector('input[type=range]'),chk=
         for(var y=y0;y<y1;y+=2){var base=chk.checked?lerp(1,0.86,(y-y0)/(y1-y0)):1;var v=lerp(0.55,1,t)*base;ctx.fillStyle=rgb([212*v,180*v,138*v]);ctx.fillRect(x,y,1.2,2);}}
       ctx.strokeStyle='#2a2230';ctx.lineWidth=2;ctx.strokeRect(cx-R,y0,2*R,y1-y0);ctx.fillStyle='#16212b';ctx.font='13px '+KFONT;ctx.textAlign='center';ctx.fillText(label+' · 模糊宽度 '+f2(rad*0.35,2)+'cm',cx,y1+22);}
     shape(10,1,'锐利的褶皱（半径1）');shape(270,r,'半径 '+r);
-    out(h).innerHTML='Faded width = '+r+' × 0.35 = <b>'+f2(w,2)+'cm</b>（以左侧为基准的0.35cm 的 <b>'+f2(w/0.35,1)+'倍</b>)'+(chk.checked?' · 底色渐变会再次强调上下的立体感。':'');}
+    out(h).innerHTML='淡色宽度 = '+r+' × 0.35 = <b>'+f2(w,2)+'cm</b>（以左侧为基准的0.35cm 的 <b>'+f2(w/0.35,1)+'倍</b>)'+(chk.checked?' · 底色渐变会再次强调上下的立体感。':'');}
   onIn(inp,draw);chk.addEventListener('change',draw);draw();};
 
 /* ===================== 2부 ===================== */
@@ -264,10 +264,10 @@ P.p2_ease=function(h){var inp=ctl(h).querySelector('input');var api;var last={};
   function opts(){return {g:0.012,stiff:0.25,report:function(cl){var e=+inp.value;var f=cl.folds();var body=84;out(h).innerHTML='松量率 <b>'+e+'%</b> · 若身体围长84cm，衣服围长 '+f2(body*(1+e/100),1)+'cm，剩余布料 <b>'+f2(body*e/100,1)+'cm</b> · 下方褶皱弯曲 <b>'+f+'</b>个'+(e<=10?' — 余量少，几乎平整。':e>=30?' — 多余的布料下垂，形成粗褶皱。':'');}};}
   api=runCloth(h,setup,opts);inp.addEventListener('change',function(){api.reset();});};
 
-var POSE2={stand:{c:[[-1,0],[1,0]],f:[[[-90,40],[-80,190]],[[90,40],[86,190]],[[-30,60],[-36,200]]],t:'Standing at attention: the shoulders are the only major contact point → sagging folds flow downward.',hem:0},
- up:{c:[[-1,-14],[1,-14],[-0.82,30],[0.82,30]],f:[[[-70,20],[-40,40]],[[70,20],[40,40]],[[-80,60],[-60,120]],[[80,60],[60,120]]],t:'Raising arms: gathering folds at the shoulders, the fabric is pulled upward, the belly stays flat and the hem rises.',hem:22},
- cross:{c:[[-0.4,120],[0.4,118],[-1,0],[1,0]],f:[[[-90,40],[-30,118]],[[90,40],[30,116]],[[-60,150],[-30,128]],[[60,150],[30,126]]],t:'Arms crossed: wherever the arms touch is a contact point → folds gather toward the arms.',hem:6},
- arch:{c:[[-0.9,190],[0.9,190],[-1,0],[1,0]],f:[[[-40,60],[-80,180]],[[40,60],[80,180]],[[0,70],[-60,186]],[[0,70],[60,186]]],t:'Leaning back: the waist is the contact point → pulling folds from the chest and armpits toward the waist, and the hem rises slightly.',hem:10},
+var POSE2={stand:{c:[[-1,0],[1,0]],f:[[[-90,40],[-80,190]],[[90,40],[86,190]],[[-30,60],[-36,200]]],t:'立正：肩膀是唯一的大接触点 → 下垂褶皱向下延伸。',hem:0},
+ up:{c:[[-1,-14],[1,-14],[-0.82,30],[0.82,30]],f:[[[-70,20],[-40,40]],[[70,20],[40,40]],[[-80,60],[-60,120]],[[80,60],[60,120]]],t:'举手：肩部形成聚拢褶皱，衣服被向上拉，腹部平坦，下摆上提。',hem:22},
+ cross:{c:[[-0.4,120],[0.4,118],[-1,0],[1,0]],f:[[[-90,40],[-30,118]],[[90,40],[30,116]],[[-60,150],[-30,128]],[[60,150],[30,126]]],t:'抱臂：手臂接触处为接触点 → 褶皱向手臂一侧聚拢。',hem:6},
+ arch:{c:[[-0.9,190],[0.9,190],[-1,0],[1,0]],f:[[[-40,60],[-80,180]],[[40,60],[80,180]],[[0,70],[-60,186]],[[0,70],[60,186]]],t:'后仰：腰部为接触点 → 从胸部和腋下向腰部拉伸的褶皱形成，下摆微微上提。',hem:10},
  pinch:{c:[[0.3,222],[-1,0]],f:[[[-90,30],[28,216]],[[-40,90],[26,214]],[[60,120],[32,212]]],t:'抓住下摆：手指为接触点 → 从肩部到该点会汇聚出斜向牵拉褶皱。',hem:0}};
 P.p2_contacts=function(h){var pose='stand',W=520,H=440;seg(h,'button',function(b){pose=b.dataset.p;draw();});
   function draw(){var s=svgOf(h,W,H);el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);var p=POSE2[pose];var top=pose==='up'||pose==='arch'?200:150;
@@ -301,13 +301,13 @@ P.p2_shade=function(h){var c=ctl(h),inp=c.querySelector('input'),mode='shade',W=
     for(var i=1;i<pts.length;i++){var p=pts[i-1],q=pts[i];var tx=q[0]-p[0],ty=q[1]-p[1],l=Math.hypot(tx,ty);var nx=ty/l,ny=-tx/l;if(ny>0){nx=-nx;ny=-ny;}var br=nx*(-Lx)+(-ny)*Ly;// 빛은 위(−y)에서
       el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:br<0.75?'#6b4fb0':'#d9d2ee','stroke-width':6},s);}
     var lx=270-Lx*80,ly=20;arrow(s,lx,ly,lx+Lx*50,ly+Ly*40,C.orange,3);ktxt(s,lx-30,16,'光',{size:13,fill:C.orange,weight:700});
-    ktxt(s,40,150,'Fold cross-section — dark purple is the shadow slope',{size:12,fill:C.muted});
+    ktxt(s,40,150,'褶皱剖面 — 深紫色为阴影斜坡',{size:12,fill:C.muted});
     // 앞에서 본 모습
     el('rect',{x:40,y:170,width:460,height:210,fill:'#fbfbfd',stroke:SH.ink,'stroke-width':2},s);var lines=0;
     for(var k=0;k<N;k++){var cx=x0+(k+0.5)*(x1-x0)/N;var side=a<0?1:-1;
       if(mode!=='line'){var sx=cx+side*6;el('path',{d:'M'+sx+',190 q'+(side*16)+',90 '+(side*4)+',170 q'+(side*-10)+',-80 '+(side*-4)+',-170Z',fill:'#c9c2e6',opacity:Math.abs(a)<5?0.3:0.95},s);}
       if(mode!=='shade'){foldLine(s,'M'+cx+',186 q6,90 0,180','#5a5470',2);lines++;}}
-    out(h).innerHTML='光 '+(a<0?'Left':a>0?'右侧':'正上方')+(a===0?' — 两侧坡度相近，褶皱显得较弱。':' → 阴影位于每个山峰的 <b>'+(a<0?'右侧':'Left')+' 坡面</b>')+' · 线 '+lines+'Line'+(mode==='line'?' — 五条线的分量相同，显得复杂。':mode==='shade'?' — 没有线条也能看出凸起。':'');}
+    out(h).innerHTML='光 '+(a<0?'左':a>0?'右侧':'正上方')+(a===0?' — 两侧坡度相近，褶皱显得较弱。':' → 阴影位于每个山峰的 <b>'+(a<0?'右侧':'左')+' 坡面</b>')+' · 线 '+lines+'行'+(mode==='line'?' — 五条线的分量相同，显得复杂。':mode==='shade'?' — 没有线条也能看出凸起。':'');}
   onIn(inp,draw);draw();};
 
 /* ===================== 3부 ===================== */
@@ -319,7 +319,7 @@ P.p3_wave=function(h){var c=ctl(h),inp=c.querySelector('input'),W=540,H=320;
     el('path',{d:d,fill:'none',stroke:SH.ink,'stroke-width':2},s);el('path',{d:d2,fill:'none',stroke:SH.ink,'stroke-width':2},s);
     arrow(s,6,160,26,160,C.purple,3);arrow(s,534,160,514,160,C.purple,3);
     for(var k=0;k<=Math.floor(n);k++){var xx=x0+k*lam*S;if(xx>x1)break;el('line',{x1:xx,y1:250,x2:xx,y2:262,stroke:C.teal,'stroke-width':2},s);}
-    el('line',{x1:x0,y1:256,x2:x1,y2:256,stroke:C.teal,'stroke-width':1.5},s);ktxt(s,270,284,'Width 30 cm · fold spacing '+f2(lam,2)+'cm',{size:13,anchor:'middle',fill:C.ink});
+    el('line',{x1:x0,y1:256,x2:x1,y2:256,stroke:C.teal,'stroke-width':1.5},s);ktxt(s,270,284,'宽度30cm · 褶皱间距 '+f2(lam,2)+'cm',{size:13,anchor:'middle',fill:C.ink});
     out(h).innerHTML='厚度 <b>'+t+'倍</b> → 间距 = 3 × '+t+'^(3/4) = <b>'+f2(lam,2)+'cm</b>('+f2(Math.pow(t,0.75),2)+'倍）· 宽30cm处褶皱约 <b>'+Math.round(n)+'</b>个';}
   onIn(inp,draw);draw();};
 
@@ -332,12 +332,12 @@ P.p3_diamond=function(h){var inp=ctl(h).querySelector('input'),W=300,H=220;var c
     out(h).innerHTML='折角 <b>'+Math.round(k*100)+'</b> → 阴影形状：<b>'+(k<0.35?'圆润的团块（针织·棉毛布）':k<0.7?'半棱角形':'棱角分明的菱形（衬衫·正装）')+'</b> · 只有两个方向褶皱的阴影坡面重叠处才较暗 · 阴影面积 '+Math.round(dark/tot*100)+'%';}
   onIn(inp,draw);draw();};
 
-var MEM={knit:[0.02,'针织'],shirt:[0.05,'衬衫'],coat:[0.1,'Wool coat']};
+var MEM={knit:[0.02,'针织'],shirt:[0.05,'衬衫'],coat:[0.1,'羊毛大衣']};
 P.p3_memory=function(h){var c=ctl(h),inp=c.querySelector('input'),mat='coat',W=540,H=360;
   c.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){c.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mat=b.dataset.t;draw();});});
   function draw(){var n=+inp.value,p=MEM[mat][0],m=1-Math.pow(1-p,n);var s=svgOf(h,W,H);el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
     var col=mat==='coat'?'#8a6a4a':mat==='shirt'?'#f4f6fb':'#D4B48A';
-    el('path',{d:'M30,70 L300,70 Q312,100 300,130 L30,130Z',fill:col,stroke:SH.ink,'stroke-width':2.4},s);ktxt(s,40,58,'Arms extended · elbows in the middle',{size:12,fill:C.muted});
+    el('path',{d:'M30,70 L300,70 Q312,100 300,130 L30,130Z',fill:col,stroke:SH.ink,'stroke-width':2.4},s);ktxt(s,40,58,'伸展手臂 · 肘部居中',{size:12,fill:C.muted});
     for(var i=0;i<4;i++){var x=150+i*9;el('path',{d:'M'+x+',76 q6,12 0,24 q-6,12 0,24',fill:'none',stroke:SH.ink,'stroke-width':1.6,opacity:m},s);el('path',{d:'M'+(x+3)+',80 q8,10 2,20 q-6,10 0,18 q-4,-10 -2,-18Z',fill:'#5a4630',opacity:m*0.55},s);}
     // 곡선
     var gx=330,gy=40,gw=190,gh=140;el('rect',{x:gx,y:gy,width:gw,height:gh,fill:'#fff',stroke:'#d5dbe2'},s);
@@ -347,7 +347,7 @@ P.p3_memory=function(h){var c=ctl(h),inp=c.querySelector('input'),mat='coat',W=5
     out(h).innerHTML='残留痕迹 = 1 − (1 − '+p+')<sup>'+n+'</sup> = <b>'+f2(m,2)+'</b>'+(m>0.5?' — 伸直手臂痕迹依然明显。用波浪状阴影轻轻加入。':m>0.2?' — 会留下淡淡的痕迹。':' — 几乎平滑。');}
   onIn(inp,draw);draw();};
 
-var SOFT={blouse:1.5,shirt:1,knit:1.5,vest:0.5,jacket:0.5,cardigan:1.5};var NAME3={blouse:'女衬衫',shirt:'衬衫',knit:'针织',vest:'Vest',jacket:'Jacket',cardigan:'Cardigan',none:'无'};
+var SOFT={blouse:1.5,shirt:1,knit:1.5,vest:0.5,jacket:0.5,cardigan:1.5};var NAME3={blouse:'女衬衫',shirt:'衬衫',knit:'针织',vest:'马甲',jacket:'夹克',cardigan:'开衫',none:'无'};
 P.p3_layers=function(h){var c=ctl(h),sel=c.querySelectorAll('select'),chk=c.querySelector('input'),W=540,H=300;
   function draw(){var inn=sel[0].value,outr=sel[1].value,bent=chk.checked;var sc=bent?4:2;var reg=[];
     var hasSleeve=outr==='jacket'||outr==='cardigan';
@@ -356,7 +356,7 @@ P.p3_layers=function(h){var c=ctl(h),sel=c.querySelectorAll('select'),chk=c.quer
     var H2=70+reg.length*70;var s=svgOf(h,W,H2);el('rect',{x:0,y:0,width:W,height:H2,fill:'#fbfcfd'},s);var mx=0,best='';var tot=0;
     reg.forEach(function(r,i){var v=r[1]*r[2];tot+=v;if(v>mx){mx=v;best=r[0];}el('rect',{x:170,y:40+i*70,width:v/6*330,height:36,rx:6,fill:i===0?C.teal:C.purple},s);ktxt(s,160,64+i*70,r[0],{size:13,anchor:'end',fill:C.ink});ktxt(s,176+v/6*330,64+i*70,r[1]+' × '+r[2]+' = '+f2(v,2),{size:12.5,fill:C.ink});});
     ktxt(s,20,24,'可见部位的预计褶皱数（接触点 × 柔和度）',{size:12.5,fill:C.muted});
-    out(h).innerHTML='Where the folds bunch up most: <b>'+best+'</b>('+f2(mx,2)+')'+(outr==='vest'?' · 背心没有袖子，接触点只有肩部1处。':'')+(!bent?' · 伸直手臂时，袖子的接触点减少为2处。':'');}
+    out(h).innerHTML='褶皱最集中的地方：<b>'+best+'</b>('+f2(mx,2)+')'+(outr==='vest'?' · 背心没有袖子，接触点只有肩部1处。':'')+(!bent?' · 伸直手臂时，袖子的接触点减少为2处。':'');}
   sel.forEach(function(x){x.addEventListener('change',draw);});chk.addEventListener('change',draw);chk.checked=true;draw();};
 
 /* ===================== 4부 ===================== */
@@ -378,7 +378,7 @@ P.p4_skirt=function(h){var c=ctl(h),ins=c.querySelectorAll('input[type=range]'),
 
 P.p4_pleats=function(h){var c=ctl(h),inp=c.querySelector('input'),mode='side',W=540,H=420;seg(h,'button',function(b){mode=b.dataset.m;draw();});
   function draw(){var phi=rad(+inp.value),N=16,R=110,cx=270,cy=130;var s=svgOf(h,W,H);el('rect',{x:0,y:0,width:W,height:H,fill:'#fbfcfd'},s);
-    ktxt(s,20,24,'Skirt seen from above (the bottom is the viewer)',{size:12,fill:C.muted});var vis=0,cols=[];
+    ktxt(s,20,24,'从上方看的裙子（下方为观看者）',{size:12,fill:C.muted});var vis=0,cols=[];
     for(var i=0;i<N;i++){var a=i/N*2*Math.PI;var a2=(i+1)/N*2*Math.PI;var dir=mode==='side'?1:(i%2?1:-1);
       var p1=[cx+Math.sin(a)*R,cy+Math.cos(a)*R],p2=[cx+Math.sin(a2)*R,cy+Math.cos(a2)*R],pin=[cx+Math.sin(a+(dir>0?0.6:0.4)*(a2-a))*(R-16),cy+Math.cos(a+(dir>0?0.6:0.4)*(a2-a))*(R-16)];
       // 바깥 면 p1→pin? 톱니: p1 → pin(안쪽) → p2
@@ -391,7 +391,7 @@ P.p4_pleats=function(h){var c=ctl(h),inp=c.querySelector('input'),mode='side',W=
     var y0=290,y1=400,x0=60,x1=480;el('rect',{x:x0,y:y0,width:x1-x0,height:y1-y0,fill:'#34363F'},s);cols.sort(function(p,q){return p[0]-q[0];});
     cols.forEach(function(cc){var x=lerp(x0,x1,(cc[0]+1)/2);el('line',{x1:x,y1:y0,x2:x,y2:y1,stroke:'#8d90a0','stroke-width':1.2},s);if(cc[1])el('rect',{x:x+(cc[2]>0?0:-9),y:y0,width:9,height:y1-y0,fill:'#1d2030'},s);});
     ktxt(s,x0,y0-8,'正面视角——可见黑色条带的背面（阴影）',{size:12,fill:C.muted});
-    out(h).innerHTML=(mode==='side'?'Single-direction folding':'对褶')+' · 可见的背面 <b>'+vis+'</b>个'+(mode==='side'?' — 全部朝向同一方向。把观看方向转过来，就能在另一半看到。':' — 两个方向的背面成对出现。');}
+    out(h).innerHTML=(mode==='side'?'单向折叠':'对褶')+' · 可见的背面 <b>'+vis+'</b>个'+(mode==='side'?' — 全部朝向同一方向。把观看方向转过来，就能在另一半看到。':' — 两个方向的背面成对出现。');}
   onIn(inp,draw);draw();};
 
 P.p4_bend=function(h){var ins=ctl(h).querySelectorAll('input'),W=540,H=380;
@@ -405,7 +405,7 @@ P.p4_bend=function(h){var ins=ctl(h).querySelectorAll('input'),W=540,H=380;
       foldLine(s,'M'+(jx-30+i*10)+','+(jy-r+2)+' q4,'+(10+t*6)+' 8,0','#c9ccd6',2);}
     if(th>10){foldLine(s,'M'+(jx-70)+','+(jy+r-4)+' L'+(jx-6)+','+(jy+r-2),'#9aa0b4',1.6);foldLine(s,'M'+(jx+40*Math.cos(-a))+','+(jy+40*Math.sin(-a)+r-4)+' L'+(jx+6)+','+(jy+r-2),'#9aa0b4',1.6);}
     el('path',{d:'M'+(jx-r)+','+jy+' A'+r+','+r+' 0 0 0 '+(jx+r*Math.cos(Math.PI/2-a)*0+r*Math.sin(a)*0+r)+','+jy,fill:'none'},s);
-    ktxt(s,40,jy-r-40,'内侧：聚拢褶皱 '+nG+'Line',{size:13,fill:C.teal,weight:700});ktxt(s,40,jy+r+30,'外侧：向关节方向牵拉',{size:13,fill:C.purple,weight:700});
+    ktxt(s,40,jy-r-40,'内侧：聚拢褶皱 '+nG+'行',{size:13,fill:C.teal,weight:700});ktxt(s,40,jy+r+30,'外侧：向关节方向牵拉',{size:13,fill:C.purple,weight:700});
     out(h).innerHTML='长度差 = '+T+' × '+f2(rad(th),3)+' = <b>'+f2(diff,1)+'cm</b>'+(th===0?' — 伸直时没有差别。':' — 内侧有余，外侧不足而绷紧。');}
   ins.forEach(function(i){onIn(i,draw);});draw();};
 
@@ -419,15 +419,15 @@ P.p4_props=function(h){var cks=ctl(h).querySelectorAll('input'),W=520,H=460;
     if(on.pack){[-1,1].forEach(function(d){el('line',{x1:cx+d*(T.sw-20),y1:top+6,x2:cx+d*(T.sw-14),y2:top+200,stroke:'#2e3442','stroke-width':8},s);dot2(s,cx+d*(T.sw-20),top+8,6);});dot2(s,cx-T.hip+6,top+200,7);dot2(s,cx+T.hip-6,top+200,7);
       [-1,1].forEach(function(d){foldLine(s,'M'+(cx+d*(T.hip-8))+','+(top+196)+' q'+(-d*16)+',-6 '+(-d*28)+',4',C.purple,2);});list.push('双肩包：肩带+后腰为接触点，腰侧出现聚拢褶皱');}
     if(on.tie){el('path',{d:'M'+cx+','+(top+14)+' L'+(cx-10)+','+(top+28)+' L'+(cx+30)+','+(top+150)+' L'+(cx+40)+','+(top+140)+' L'+(cx+6)+','+(top+26)+'Z',fill:'#8a2b36',stroke:SH.ink,'stroke-width':1.5},s);arrow(s,cx+40,top+144,cx+90,top+170,C.orange,2.4);dot2(s,cx-6,top+12,6);foldLine(s,'M'+(cx-24)+','+(top+10)+' q10,10 18,4',C.purple,2);list.push('拉领带：只有衣领被带动，衬衫衣身几乎不变');}
-    out(h).innerHTML='Contact point change: '+list.map(function(t){return '<b>'+t.split(':')[0]+'</b>'+t.slice(t.indexOf(':'));}).join(' · ');}
+    out(h).innerHTML='接触点变化：'+list.map(function(t){return '<b>'+t.split(':')[0]+'</b>'+t.slice(t.indexOf(':'));}).join(' · ');}
   cks.forEach(function(x){x.addEventListener('change',draw);});draw();};
 
 /* ===================== 5부 ===================== */
 var OW={who:{haru:"Haru (adult lab assistant in her early twenties, long straight pink hair with navy streaks and a thick navy streak down the center of the bangs, two round hair buns, blue eyes)",sia:"Sia (adult maid intern in her early twenties, long straight jet-black hair, no headdress, gray eyes)",moa:"Moa (adult maid intern in her early twenties, long ash-beige wavy hair, white frilled headband with a white ribbon over the LEFT ear, amber eyes)",doctor:"the Professor (adult male scientist, dark charcoal spiky hair with a white streak, thick black eyebrows, teal rectangular glasses)"},
  gar:{tee:"a plain white crew-neck t-shirt with rolled-up jeans",cardigan:"a camel knit cardigan over a white blouse",coat:"a thick camel wool coat, double-breasted",vest:"a light blue cotton dress shirt with sleeves rolled up, a gray vest and a black tie",maid:"a charcoal-black long-sleeved maid dress with a long white frilled apron"},
- fit:{fitted:["fitted (about 7% ease), fabric close to the body, only thin tension folds where force is applied","刚好合身"],regular:["regular fit (about 15% ease), a few medium folds","一般"],loose:["loose oversized fit (about 30% ease), dropped shoulder seams, fabric hanging away from the body with large soft drape folds","Looseness"]},
+ fit:{fitted:["fitted (about 7% ease), fabric close to the body, only thin tension folds where force is applied","刚好合身"],regular:["regular fit (about 15% ease), a few medium folds","一般"],loose:["loose oversized fit (about 30% ease), dropped shoulder seams, fabric hanging away from the body with large soft drape folds","宽松"]},
  mat:{jersey:["soft medium-weight cotton jersey, rounded S-shaped folds, rounded soft shadows","柔软的棉毛布"],knit:["soft thick knit, broad rounded folds","针织"],crisp:["crisp cotton, sharp angular folds, diamond- and triangle-shaped shadows","挺括的棉布"],wool:["thick heavy wool, only a few broad folds, matte texture, slight memory creases at the elbows","厚羊毛"],silk:["light silk, many fine flowing folds, long drape","轻薄丝绸"]},
- act:{stand:["standing relaxed; folds start at the shoulders and drape down by gravity","站立"],up:["both arms raised; folds gather at the shoulders, the torso fabric is pulled up and flat, the hem rides up","Raising arms"],walk:["walking to the right; the hem lifts slightly and flows backward, the front leg pulls the fabric","走路"],sit:["sitting on a chair; fabric bunches behind the bent knees and inside the elbows, pulled taut over the knees","坐下"],bag:["carrying a shoulder bag; the strap presses into the shoulder and folds radiate from it toward the chest","背单肩包"]},
+ act:{stand:["standing relaxed; folds start at the shoulders and drape down by gravity","站立"],up:["both arms raised; folds gather at the shoulders, the torso fabric is pulled up and flat, the hem rides up","举手"],walk:["walking to the right; the hem lifts slightly and flows backward, the front leg pulls the fabric","走路"],sit:["sitting on a chair; fabric bunches behind the bent knees and inside the elbows, pulled taut over the knees","坐下"],bag:["carrying a shoulder bag; the strap presses into the shoulder and folds radiate from it toward the chest","背单肩包"]},
  light:{ul:"Lighting: soft daylight from the upper left; fold shadows on the lower right side of each fold ridge",ur:"Lighting: soft daylight from the upper right; fold shadows on the lower left side of each fold ridge"}};
 function outfitPrompt(o){var parts=[],score=0,miss=[];
   if(o.who)parts.push('Character (keep exactly): '+OW.who[o.who]+'.');
@@ -439,15 +439,15 @@ function outfitPrompt(o){var parts=[],score=0,miss=[];
   var neg=['no text','no logos','no watermark'];if(o.neg){neg.push('no revealing clothing','adult proportions, not childlike','no school uniform look');if(o.mat==='wool')neg.push('no fine crumpled wrinkles');if(o.fit==='loose')neg.push('no skin-tight fabric');score++;}else miss.push('⑥ 禁止列表');
   parts.push('Negative: '+neg.join(', ')+'.');return {text:parts.join('\n'),score:score,miss:miss};}
 function outfitForm(host,onchange){var form=document.createElement('div');form.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 14px;width:100%';host.appendChild(form);
-  var defs=[['who','Character',[['haru','Haru'],['sia','Sia'],['moa','Moa'],['doctor','博士']]],['gar','① 服装种类',[['','（挑选）'],['tee','White T-shirt'],['cardigan','Cardigan'],['coat','Wool coat'],['vest','衬衫与背心'],['maid','女仆装']]],
-   ['fit','② 版型',[['','（挑选）'],['fitted','刚好合身'],['regular','一般'],['loose','Looseness']]],['mat','③ 材质',[['','（挑选）'],['jersey','柔软的棉毛布'],['knit','针织'],['crisp','挺括的棉布'],['wool','厚羊毛'],['silk','轻薄丝绸']]],
-   ['act','④ 动作',[['','（挑选）'],['stand','站立'],['up','Raising arms'],['walk','走路'],['sit','坐下'],['bag','背单肩包']]],['light','⑤ 光',[['','（挑选）'],['ul','Upper left'],['ur','右上']]]];
+  var defs=[['who','角色',[['haru','Haru'],['sia','Sia'],['moa','Moa'],['doctor','博士']]],['gar','① 服装种类',[['','（挑选）'],['tee','白色T恤'],['cardigan','开衫'],['coat','羊毛大衣'],['vest','衬衫与背心'],['maid','女仆装']]],
+   ['fit','② 版型',[['','（挑选）'],['fitted','刚好合身'],['regular','一般'],['loose','宽松']]],['mat','③ 材质',[['','（挑选）'],['jersey','柔软的棉毛布'],['knit','针织'],['crisp','挺括的棉布'],['wool','厚羊毛'],['silk','轻薄丝绸']]],
+   ['act','④ 动作',[['','（挑选）'],['stand','站立'],['up','举手'],['walk','走路'],['sit','坐下'],['bag','背单肩包']]],['light','⑤ 光',[['','（挑选）'],['ul','左上'],['ur','右上']]]];
   var S={};defs.forEach(function(d){var l=document.createElement('label');l.style.cssText='display:flex;flex-direction:column;font-size:14px';l.innerHTML='<span>'+d[1]+'</span>';var sl=document.createElement('select');sl.name=d[0];sl.setAttribute('aria-label',d[1]);d[2].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sl.appendChild(op);});l.appendChild(sl);form.appendChild(l);S[d[0]]=sl;sl.addEventListener('change',onchange);});
   var nl=document.createElement('label');nl.style.cssText='display:flex;gap:6px;align-items:center;font-size:14px';nl.innerHTML='<input type="checkbox" name="neg"> ⑥ 加入禁止列表';form.appendChild(nl);var neg=nl.querySelector('input');neg.addEventListener('change',onchange);
   return function(){var o={};for(var k in S)o[k]=S[k].value;o.neg=neg.checked;return o;};}
 P.p5_outfit=function(h){h.innerHTML='';var get=outfitForm(h,draw);var pb=document.createElement('div');pb.className='promptbox';pb.innerHTML='<b>组装好的服装句子</b><pre aria-live="polite"></pre><button type="button" class="btn">复制</button> <span class="hint"></span>';h.appendChild(pb);
-  pb.querySelector('button').addEventListener('click',function(){var t=pb.querySelector('pre').textContent,hint=pb.querySelector('.hint');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){hint.textContent='已复制。';},function(){hint.textContent='Select and copy manually.';});else hint.textContent='Select and copy manually.';});
-  function draw(){var o=get();var r=outfitPrompt(o);pb.querySelector('pre').textContent=r.text;out(h).innerHTML='Checklist <b>'+r.score+' / 6</b>'+(r.miss.length?' · 缺少的部件：'+r.miss.join(', '):' <span class="alert">没有缺失的部件！</span>')+(o.mat==='silk'&&o.gar==='coat'?' · <span class="alert">羊毛大衣却用了真丝面料？材质搞反了（第6部分 f2）。</span>':'');}
+  pb.querySelector('button').addEventListener('click',function(){var t=pb.querySelector('pre').textContent,hint=pb.querySelector('.hint');if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){hint.textContent='已复制。';},function(){hint.textContent='请自行选择并复制。';});else hint.textContent='请自行选择并复制。';});
+  function draw(){var o=get();var r=outfitPrompt(o);pb.querySelector('pre').textContent=r.text;out(h).innerHTML='检查表 <b>'+r.score+' / 6</b>'+(r.miss.length?' · 缺少的部件：'+r.miss.join(', '):' <span class="alert">没有缺失的部件！</span>')+(o.mat==='silk'&&o.gar==='coat'?' · <span class="alert">羊毛大衣却用了真丝面料？材质搞反了（第6部分 f2）。</span>':'');}
   draw();};
 window.__lab={outfitPrompt:outfitPrompt};
 
@@ -465,14 +465,14 @@ P.p5_mask=function(h){var ins=ctl(h).querySelectorAll('input'),W=300,H=450;var c
     out(h).innerHTML='遮挡区域 '+Math.round(mw)+' × '+Math.round(mh)+' = '+Math.round(mw*mh).toLocaleString()+' ÷ 393,216 = <b>'+f2(ratio,1)+'%</b>'+(face?' · <span class="alert">连脸和头都被遮住了，需要重新绘制。</span>':'')+(seam?' · <span class="alert">比衣服小，旧衣服的袖子和系带残留了下来（接缝处）。</span>':'')+(!face&&!seam?' · 只有衣服变了，脸没有变。':'')+(fe?' · 边界 '+fe+'px 模糊以遮盖接缝。':' · 如果不模糊边界，接缝可能会显现。');}
   ins.forEach(function(i){onIn(i,draw);});draw();};
 
-var PRESET={jersey:[40,20,'Jersey (T-shirt)'],cotton:[50,50,'棉衬衫'],wool:[90,80,'Wool coat'],silk:[15,0,'丝绸']};
-P.p5_vfx=function(h){var c=ctl(h),wt=c.querySelector('[name=wt]'),st=c.querySelector('[name=st]'),api,name='Jersey (T-shirt)';
+var PRESET={jersey:[40,20,'针织布（T恤）'],cotton:[50,50,'棉衬衫'],wool:[90,80,'羊毛大衣'],silk:[15,0,'丝绸']};
+P.p5_vfx=function(h){var c=ctl(h),wt=c.querySelector('[name=wt]'),st=c.querySelector('[name=st]'),api,name='针织布（T恤）';
   c.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){c.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');var p=PRESET[b.dataset.p];wt.value=p[0];st.value=p[1];name=p[2];api.reset();});});
   function setup(cl){pinMode(cl,2);}
   function opts(){var w=+wt.value/100,s=+st.value/100;return {g:0.004+0.016*w,stiff:0.02+0.9*s,report:function(cl){out(h).innerHTML='<b>'+name+'</b> · 分量 '+wt.value+' · 挺括度 '+st.value+' → 中间下垂 <b>'+f2(cl.sag(),1)+'</b>，褶皱弯曲 <b>'+cl.folds()+'</b>个';}};}
-  api=runCloth(h,setup,opts);[wt,st].forEach(function(x){x.addEventListener('change',function(){name='Manually selected value';c.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});api.reset();});});};
+  api=runCloth(h,setup,opts);[wt,st].forEach(function(x){x.addEventListener('change',function(){name='自选值';c.querySelectorAll('button').forEach(function(b){b.classList.remove('on');});api.reset();});});};
 
-var STY5={pixel:[3,2,10,'Pixels','only 2–3 large folds, 2-tone shading, limited palette'],anime:[5,3,1,'动漫风','3–5 large folds, two-tone cel shading with a darker second shadow in the deepest folds'],semireal:[8,0,1,'半写实','6–8 folds including smaller ones, soft gradient shading'],photo:[12,0,1,'写实风','all natural folds and fabric texture, realistic soft light']};
+var STY5={pixel:[3,2,10,'像素','only 2–3 large folds, 2-tone shading, limited palette'],anime:[5,3,1,'动漫风','3–5 large folds, two-tone cel shading with a darker second shadow in the deepest folds'],semireal:[8,0,1,'半写实','6–8 folds including smaller ones, soft gradient shading'],photo:[12,0,1,'写实风','all natural folds and fabric texture, realistic soft light']};
 P.p5_style=function(h){var sty='anime',W=320,H=240;var cv=canvasOf(h,W,H,520),ctx=cv.getContext('2d');seg(h,'button',function(b){sty=b.dataset.s;draw();});
   function draw(){var p=STY5[sty];var t=document.createElement('canvas');t.width=W;t.height=H;var c=t.getContext('2d');c.fillStyle='#fbfcfd';c.fillRect(0,0,W,H);
     // 소매(원기둥) 음영
@@ -485,10 +485,10 @@ P.p5_style=function(h){var sty='anime',W=320,H=240;var cv=canvasOf(h,W,H,520),ct
 
 /* ===================== 6부 ===================== */
 var CHECK=['① 接触点·流向（褶皱从哪里开始）','② 版型（剩余布料）','③ 材质（间距·折角·痕迹）','④ 光（阴影是否位于光的反侧）','⑤ 信息量·遮挡区域'];
-var FAILAT=[4,2,1,0,3,0,0,4];var FAILWHY=['与画风相比，细纹线条太多了。','明明是厚大衣，却像丝绸一样流淌着细碎的褶皱。','Oversized fit, but there\'s no extra fabric left over.','包带没有压住衣服 — 没有接触点。','The fold shadows are on the slope facing away from the light.','The frill is tilted opposite to the skirt\'s flare.','It\'s a single-direction fold, yet both back sides are visible.','遮挡区域已触及脸部和头发。'];
+var FAILAT=[4,2,1,0,3,0,0,4];var FAILWHY=['与画风相比，细纹线条太多了。','明明是厚大衣，却像丝绸一样流淌着细碎的褶皱。','是宽松版型，但没有多余布料。','包带没有压住衣服 — 没有接触点。','褶皱阴影位于受光一侧的斜坡上。','荷叶边与裙摆的展开方向相反倾斜。','明明是单向褶皱，两侧背面却都能看到。','遮挡区域已触及脸部和头发。'];
 P.p6_check=function(h){var c=ctl(h),sel=c.querySelector('select');h.innerHTML='';var list=document.createElement('div');list.style.cssText='display:flex;flex-direction:column;gap:6px';h.appendChild(list);var done=0;
-  function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='Try pressing the checklist <b>from the top down</b>.';}
-  function press(i,b){var f=+sel.value,at=FAILAT[f];if(i!==done){out(h).innerHTML='请按顺序！先 <b>'+CHECK[done]+'</b>。这是从大原理到小表现的顺序。';return;}
+  function build(){list.innerHTML='';done=0;CHECK.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.className='btn';b.style.textAlign='left';b.textContent=t;b.addEventListener('click',function(){press(i,b);});list.appendChild(b);});out(h).innerHTML='请<b>从上到下</b>点击检查表。';}
+  function press(i,b){var f=+sel.value,at=FAILAT[f];if(done>=99)return;if(i!==done){out(h).innerHTML='请按顺序！先 <b>'+CHECK[done]+'</b>。这是从大原理到小表现的顺序。';return;}
     if(i<at){b.style.borderColor=C.green;b.style.background='#ecf7ef';b.textContent=CHECK[i]+' — 通过';done++;out(h).innerHTML=CHECK[i]+' 通过。进入下一项。';}
     else{b.style.borderColor=C.red;b.style.background='#fdeceb';b.textContent=CHECK[i]+' — 在此卡住';done=99;out(h).innerHTML='<b>'+CHECK[i]+'</b>处首次卡住：'+FAILWHY[f]+' 下方失败卡片 f'+(f+1)+'处，请看需要修改的部件。';}}
   sel.addEventListener('change',build);build();};
@@ -498,66 +498,66 @@ function practice(){var root=document.getElementById('practice');if(!root)return
   function show(id){tabs.forEach(function(b){b.classList.toggle('on',b.dataset.t===id);});scenes.forEach(function(s){s.classList.toggle('on',s.id===id);});if(history.replaceState)history.replaceState(null,'','#'+id);}
   tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.t);});});var hsh=(location.hash||'').slice(1);show([].some.call(scenes,function(s){return s.id===hsh;})?hsh:'fitting');
   fitting();fabric();workshop();desk();}
-var MATP={knit:[1.5,1,'针织'],jersey:[1.2,1,'Jersey'],shirt:[1,1.5,'棉衬衫'],coat:[0.5,3,'Wool coat']};
+var MATP={knit:[1.5,1,'针织'],jersey:[1.2,1,'针织布'],shirt:[1,1.5,'棉衬衫'],coat:[0.5,3,'羊毛大衣']};
 function fitting(){var S=document.getElementById('fitting');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var touched=false;
   function upd(){var body=+q('body').value,vol=+q('vol').value,cloth=+q('cloth').value,mat=q('mat').value,pose=q('pose').value;var ease=(cloth-body)/body*100;
     var rise=2*Math.sqrt(225+vol*vol)-30+(pose==='up'?3:0);var m=MATP[mat];var contacts={stand:3,up:4,cross:5}[pose]+(vol>=5?1:0);var folds=Math.max(0,contacts*m[0]*clamp(0.4+Math.max(0,ease)/40,0.4,1.4));var thick=3*Math.pow(m[1],0.75);
-    board(S.querySelector('.board'),[['松量率',f2(ease,1)+'%',ease>=0],['下摆上翘',f2(rise,1)+'cm',rise<6],['预计褶皱数',f2(folds,1)+'个',folds>0],['Fold spacing',f2(thick,1)+'cm',true]]);
-    var s=el('svg',{viewBox:'0 0 360 300',role:'img','aria-label':'Fitting view'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:300,fill:'#fbfcfd'},s);
+    board(S.querySelector('.board'),[['松量率',f2(ease,1)+'%',ease>=0],['下摆上翘',f2(rise,1)+'cm',rise<6],['预计褶皱数',f2(folds,1)+'个',folds>0],['褶皱间距',f2(thick,1)+'cm',true]]);
+    var s=el('svg',{viewBox:'0 0 360 300',role:'img','aria-label':'试穿效果'});var g1=S.querySelector('.g1');g1.innerHTML='';g1.appendChild(s);el('rect',{x:0,y:0,width:360,height:300,fill:'#fbfcfd'},s);
     var T=torso(s,{cx:180,top:pose==='up'?150:110,k:0.62,pose:pose==='cross'?'cross':pose,loose:clamp(ease/10,0,4),hemUp:rise*4,col:mat==='coat'?'#c49a6c':mat==='knit'?'#D4B48A':'#fbfbfd',hair:'#E9909A',len:200});
     var nF=Math.round(folds);for(var i=0;i<nF;i++){var x=180-T.hip+10+i*(2*T.hip-20)/Math.max(1,nF-1);foldLine(s,'M'+x+','+(T.top+40)+' q'+(i%2?5:-5)+','+(60)+' 0,'+(T.y2-T.top-50),C.purple,mat==='coat'?3.2:1.8);}
     var s2=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'松量率与褶皱数柱状图'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s2);
-    [['松量率 %',clamp(ease,0,50)/50,C.teal],['下摆 cm',clamp(rise,0,10)/10,C.orange],['Number of folds',clamp(folds,0,8)/8,C.purple]].forEach(function(b,i){el('rect',{x:90,y:30+i*50,width:240*b[1],height:26,rx:5,fill:b[2]},s2);ktxt(s2,84,48+i*50,b[0],{size:12.5,anchor:'end',fill:C.ink});});
+    [['松量率 %',clamp(ease,0,50)/50,C.teal],['下摆 cm',clamp(rise,0,10)/10,C.orange],['褶皱数',clamp(folds,0,8)/8,C.purple]].forEach(function(b,i){el('rect',{x:90,y:30+i*50,width:240*b[1],height:26,rx:5,fill:b[2]},s2);ktxt(s2,84,48+i*50,b[0],{size:12.5,anchor:'end',fill:C.ink});});
     var M=[ease>=25&&ease<=40,rise>=3,mat==='coat'&&folds<=3];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士','松量率 '+f2(ease,1)+'%. '+(ease<10?'版型刚好合身。需要折叠的布料很少。':ease>25?'It\'s a loose fit. The sagging folds are thick.':'版型正常。')],['haru','e10','Assistant','下摆为 2 × √(15² + '+vol+'²) − 30'+(pose==='up'?' + 팔 올리기 3':'')+' = '+f2(rise,1)+'cm 上升。预计褶皱数量为接触点 '+contacts+' × 柔和度 '+m[0]+' × 松量修正 '+f2(clamp(0.4+Math.max(0,ease)/40,0.4,1.4),2)+' = '+f2(folds,1)+'个（松量修正 = 0.4 + 松量率 ÷ 40，0.4~1.4 之间的示例值）。'],['fruitfly','e09','Fruit fly',mat==='coat'?'A wool coat has wide spacing, so its folds are thick and few.':'把材质换成大衣面料，褶皱数量会大幅减少。'],['jupanbot','e16','AbaBot',ease<0?'The clothes are smaller than the body! I\'ll still put them on!':'I learned that more folds is not always better!']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士','松量率 '+f2(ease,1)+'%. '+(ease<10?'版型刚好合身。需要折叠的布料很少。':ease>25?'这是宽松版型，下垂褶皱较粗。':'版型正常。')],['haru','e10','助手','下摆为 2 × √(15² + '+vol+'²) − 30'+(pose==='up'?' + 抬臂 3':'')+' = '+f2(rise,1)+'cm 上升。预计褶皱数量为接触点 '+contacts+' × 柔和度 '+m[0]+' × 松量修正 '+f2(clamp(0.4+Math.max(0,ease)/40,0.4,1.4),2)+' = '+f2(folds,1)+'个（松量修正 = 0.4 + 松量率 ÷ 40，0.4~1.4 之间的示例值）。'],['fruitfly','e09','果蝇',mat==='coat'?'羊毛大衣间距宽，褶皱粗而少。':'把材质换成大衣面料，褶皱数量会大幅减少。'],['jupanbot','e16','算盘宝',ease<0?'衣服比身体小！不过还是给穿上吧！':'我学到的是：褶皱并非越多越好……！']]);}
   S.querySelectorAll('input,select').forEach(function(i){i.addEventListener(i.tagName==='SELECT'?'change':'input',function(){touched=true;upd();});});upd();}
-function fabric(){var S=document.getElementById('fabric');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var host=S.querySelector('.g1'),g2=S.querySelector('.g2');var touched=false;var W=520,H=380;var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='width:100%;border-radius:10px';cv.setAttribute('role','img');cv.setAttribute('aria-label','Fabric simulation drawing');host.innerHTML='';host.appendChild(cv);var ctx=cv.getContext('2d');var cl,raf;
+function fabric(){var S=document.getElementById('fabric');if(!S)return;var q=function(n){return S.querySelector('[name='+n+']');};var host=S.querySelector('.g1'),g2=S.querySelector('.g2');var touched=false;var W=520,H=380;var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='width:100%;border-radius:10px';cv.setAttribute('role','img');cv.setAttribute('aria-label','布料模拟图');host.innerHTML='';host.appendChild(cv);var ctx=cv.getContext('2d');var cl,raf;
   function setup(){var gap=+q('gap').value/100,gather=q('gather').checked;cl=new Cloth(19,15,1);var nx=cl.nx;cl.pin={};function pin(i,pos){var k=cl.idx(i,0);cl.pin[k]=pos;cl.p[k]=pos.slice();cl.o[k]=pos.slice();}
     if(gather){for(var i=0;i<nx;i++)pin(i,[(i-(nx-1)/2)*0.42,0,(i%2?0.35:-0.35)]);}else{var half=(nx-1)/2*gap;pin(0,[-half,0,0]);pin(nx-1,[half,0,0]);}}
   function stats(){var folds=cl.folds(),sag=cl.sag();var st=+q('stiff').value;
-    board(S.querySelector('.board'),[['中间下垂',f2(sag,1),sag>=3],['Fold curvature',folds+'个',true],['挺括度',st,true],['分量',q('wt').value,true]]);
+    board(S.querySelector('.board'),[['中间下垂',f2(sag,1),sag>=3],['褶皱起伏',folds+'个',true],['挺括度',st,true],['分量',q('wt').value,true]]);
     var M=[!q('gather').checked&&sag>=4,!q('gather').checked&&st>=70&&sag<4,q('gather').checked&&st<=30&&folds>=3];if(touched)missions(S.querySelector('.missions'),M,true);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'中间线条的截面（前后弯曲）'});g2.innerHTML='';g2.appendChild(s);el('rect',{x:20,y:20,width:330,height:150,fill:'#fbfcfd',stroke:'#d5dbe2'},s);var j0=Math.floor(cl.ny*0.6),d='';for(var i2=0;i2<cl.nx;i2++){var v=cl.p[cl.idx(i2,j0)];d+=(i2?'L':'M')+(30+i2*(310/(cl.nx-1)))+','+(95-v[2]*14);}el('path',{d:d,fill:'none',stroke:C.purple,'stroke-width':2.5},s);ktxt(s,185,190,'下方横线的前后弯曲（褶皱截面）',{size:12,anchor:'middle'});
-    say(S.querySelector('.talk'),[['doctor','e10','博士',q('gather').checked?'聚拢时多余布料会形成纵向聚拢褶皱。越挺括越粗而少。':'在两点之间下垂。越重下垂越多。'],['moa','e10','Moa','Fold curvature '+folds+'个，中间下垂 '+f2(sag,1)+'It is.'],['fruitfly','e09','Fruit fly',st>=70?'挺括度高的话，就只剩下像羊毛大衣那样的粗褶皱。':'试着提高挺括度，弯曲应该会减少。'],['jupanbot','e16','AbaBot',+q('wind').value>0?'起风时布料会向一侧飘动！':'一次把所有数值都改了……这样就不知道是哪个原因了。']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士',q('gather').checked?'聚拢时多余布料会形成纵向聚拢褶皱。越挺括越粗而少。':'在两点之间下垂。越重下垂越多。'],['moa','e10','Moa','褶皱起伏 '+folds+'个，中间下垂 '+f2(sag,1)+'It is.'],['fruitfly','e09','果蝇',st>=70?'挺括度高的话，就只剩下像羊毛大衣那样的粗褶皱。':'试着提高挺括度，弯曲应该会减少。'],['jupanbot','e16','算盘宝',+q('wind').value>0?'起风时布料会向一侧飘动！':'一次把所有数值都改了……这样就不知道是哪个原因了。']]);}
   function run(){setup();var n=0;if(raf)cancelAnimationFrame(raf);function opts(){var st=+q('stiff').value/100,wt=+q('wt').value/100;return {g:0.004+0.016*wt,stiff:0.02+0.9*st,wind:+q('wind').value/100*0.004};}
     if(RM){for(var i=0;i<240;i++){var o=opts();cl.step(o.g,o.stiff,o.wind);}cl.draw(ctx,W,H,17,W/2,50);stats();return;}
     (function f(){var o=opts();cl.step(o.g,o.stiff,o.wind);cl.step(o.g,o.stiff,o.wind);cl.draw(ctx,W,H,17,W/2,50);n++;if(n%10===0)stats();if(n<240)raf=requestAnimationFrame(f);else stats();})();}
   S.querySelectorAll('input').forEach(function(i){i.addEventListener('change',function(){touched=true;run();});});run();}
 function workshop(){var S=document.getElementById('workshop');if(!S)return;var touched=false;var get=outfitForm(S.querySelector('.ow'),function(){touched=true;upd();});var job=S.querySelector('[name=job]');job.addEventListener('change',function(){touched=true;upd();});
   function upd(){var o=get();var r=outfitPrompt(o);S.querySelector('.g1 pre').textContent=r.text;var need={swap:['fit','mat'],action:['act','light'],goods:['neg','light']}[job.value];var jobOk=need.every(function(k){return o[k];});
-    board(S.querySelector('.board'),[['Checklist',r.score+' / 6',r.score===6],['Match requested situation',jobOk?'正确':'不足',jobOk],['材质冲突',o.gar==='coat'&&o.mat==='silk'?'Present':'无',!(o.gar==='coat'&&o.mat==='silk')],['年龄标注',o.neg?'明确成人':'无',o.neg]]);
-    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'Checklist bars'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['Type','Fit','材质','动作','光','禁止'].forEach(function(t,i){var ok=[o.gar,o.fit,o.mat,o.act,o.light,o.neg][i];el('rect',{x:70,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,64,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
+    board(S.querySelector('.board'),[['检查表',r.score+' / 6',r.score===6],['符合要求情境',jobOk?'正确':'不足',jobOk],['材质冲突',o.gar==='coat'&&o.mat==='silk'?'有':'无',!(o.gar==='coat'&&o.mat==='silk')],['年龄标注',o.neg?'明确成人':'无',o.neg]]);
+    var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'检查表条'});var g2=S.querySelector('.g2');g2.innerHTML='';g2.appendChild(s);['种类','Fit','材质','动作','光','禁止'].forEach(function(t,i){var ok=[o.gar,o.fit,o.mat,o.act,o.light,o.neg][i];el('rect',{x:70,y:14+i*30,width:ok?260:40,height:20,rx:4,fill:ok?C.teal:'#e3e8ee'},s);ktxt(s,64,29+i*30,t,{size:12.5,anchor:'end',fill:C.ink});});
     var M=[r.score===6,o.fit==='loose'&&o.act==='up'&&/hem rides up/.test(r.text),o.mat==='wool'&&o.neg&&/no fine crumpled wrinkles/.test(r.text)];if(touched)missions(S.querySelector('.missions'),M,true);
-    say(S.querySelector('.talk'),[['doctor','e10','博士','Requested situation: '+job.options[job.selectedIndex].text+'. '+(jobOk?'Contains the necessary pieces.':'A piece essential to this situation is missing.')],['haru','e10','Assistant','Checklist '+r.score+' / 6'+(r.miss.length?'，缺少的是：'+r.miss.join(', '):'!')],['fruitfly','e09','Fruit fly',o.neg?'禁止列表中包含成人比例，所以年龄不会摇摆。':'如果没有禁止列表，可能会因为服装名称而导致年龄发生变化。'],['jupanbot','e16','AbaBot',r.score===6?'六块拼图完成！这次我赢了！':'Pieces are left over! I\'ll fill them in one by one!']]);}
-  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='已复制';},function(){cp.textContent='Select and copy manually';});});upd();}
-var DESK_CA=['Too much information','材质颠倒','Ignore fit (ease)','Ignore contact points (props)','阴影方向相反','Ignore flow (frill)','Ignore fold direction','遮挡区域过多'];
-var DESK_SYM=['动漫风格，但开衫被几十条细纹覆盖，像是照片临摹的','厚羊毛大衣像丝绸一样垂落出细细的S形褶皱','说是宽松T恤，却紧贴身体，没有褶皱','单肩包的带子悬浮在肩上，衣服毫无变化','光源在左上，但褶皱阴影却位于朝向光源的坡面上','The skirt flares downward, but the frill lines tilt the opposite way.','It\'s a single-direction pleated skirt, yet both back sides are visible.','I only changed the outfit, but the hairstyle and face changed too.'];
+    say(S.querySelector('.talk'),[['doctor','e10','博士','要求情境: '+job.options[job.selectedIndex].text+'. '+(jobOk?'所需片段已具备。':'缺少此情况必需的片段。')],['haru','e10','助手','检查表 '+r.score+' / 6'+(r.miss.length?'，缺少的是：'+r.miss.join(', '):'!')],['fruitfly','e09','果蝇',o.neg?'禁止列表中包含成人比例，所以年龄不会摇摆。':'如果没有禁止列表，可能会因为服装名称而导致年龄发生变化。'],['jupanbot','e16','算盘宝',r.score===6?'六块拼图完成！这次我赢了！':'还剩下碎片！一个一个填上！']]);}
+  var cp=S.querySelector('.copy');if(cp)cp.addEventListener('click',function(){var t=S.querySelector('.g1 pre').textContent;if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='已复制';},function(){cp.textContent='请手动选中后复制';});});upd();}
+var DESK_CA=['信息量过多','材质颠倒','忽略版型（宽松量）','忽略接触点（道具）','阴影方向相反','忽略流向（荷叶边）','忽略折叠方向','遮挡区域过多'];
+var DESK_SYM=['动漫风格，但开衫被几十条细纹覆盖，像是照片临摹的','厚羊毛大衣像丝绸一样垂落出细细的S形褶皱','说是宽松T恤，却紧贴身体，没有褶皱','单肩包的带子悬浮在肩上，衣服毫无变化','光源在左上，但褶皱阴影却位于朝向光源的坡面上','裙子向下展开，荷叶边线却反向倾斜','明明是单向褶皱裙，两侧背面却都能看到','只换了衣服，发髻和脸却变了'];
 function desk(){var S=document.getElementById('desk');if(!S)return;var CA=DESK_CA,SYM=DESK_SYM;
   var cur=0,streak=0,seen={},wrong=0,right=0,touched=false;var r=rng(Date.now()%9999+1);
-  function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='Symptom: '+SYM[cur];var o=S.querySelector('.opts');o.innerHTML='';
+  function next(){cur=Math.floor(r()*8);S.querySelector('.sym').textContent='症状: '+SYM[cur];var o=S.querySelector('.opts');o.innerHTML='';
     var opts=[cur];while(opts.length<4){var k=Math.floor(r()*8);if(opts.indexOf(k)<0)opts.push(k);}opts.sort(function(){return r()-.5;});
     opts.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=CA[k];b.addEventListener('click',function(){touched=true;if(k===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');setTimeout(next,500);}else{streak=0;wrong++;b.classList.add('no');}upd();});o.appendChild(b);});}
-  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['连续答对',streak,streak>=3],['答对的类型',n+' / 8',n===8],['答对',right,right>0],['Wrong',wrong,wrong===0]]);
+  function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['连续答对',streak,streak>=3],['答对的类型',n+' / 8',n===8],['答对',right,right>0],['答错',wrong,wrong===0]]);
     var M=[streak>=3,n===8,right>=5&&wrong===0];if(touched)missions(S.querySelector('.missions'),M,true);
     var s=el('svg',{viewBox:'0 0 360 200',role:'img','aria-label':'答对的失败类型'});var g=S.querySelector('.g2');g.innerHTML='';g.appendChild(s);CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:seen[i]?C.green:C.muted,weight:700});});
-    say(S.querySelector('.talk'),[['doctor','e10','博士','顺序：接触点·流向 → 版型 → 材质 → 光 → 信息量·遮挡。'],['haru','e10','Assistant','连续 '+streak+'个，答对的类型 '+n+' / 8。'],['x2','e09','Evaluation panel X2',wrong?'Review what you got wrong on the Part 6 failure cards.':'还没有错误哦！'],['jupanbot','e16','AbaBot',streak>=3?'连续答对！这是我做的失败作品，我很清楚！':'下一题我来答对！']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','博士','顺序：接触点·流向 → 版型 → 材质 → 光 → 信息量·遮挡。'],['haru','e10','助手','连续 '+streak+'个，答对的类型 '+n+' / 8。'],['x2','e09','评审团 X2',wrong?'错误请在第6部分失败卡片中再看。':'还没有错误哦！'],['jupanbot','e16','算盘宝',streak>=3?'连续答对！这是我做的失败作品，我很清楚！':'下一题我来答对！']]);}
   next();upd();}
 
 /* 프롬프트 복사 버튼(직접 만들기 실습) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.promptbox .copy');if(!b||b.closest('#workshop'))return;var pre=b.parentNode.querySelector('pre');if(!pre)return;var t=pre.textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';},function(){b.textContent='Select and copy manually';});else b.textContent='Select and copy manually';});
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){b.textContent='已复制';},function(){b.textContent='请手动选中后复制';});else b.textContent='请手动选中后复制';});
 function board(el_,items){el_.innerHTML=items.map(function(it){return '<div class="'+(it[2]?'good':'bad')+'"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>';}).join('');}
 function say(el_,lines){el_.innerHTML=lines.map(function(l){return '<div class="line"><img src="../assets/chars/'+l[0]+'_'+l[1]+'.webp" alt="" width="48" height="48"><div class="bub"><b>'+l[2]+'</b>'+l[3]+'</div></div>';}).join('');}
 function missions(el_,state,touched){el_.querySelectorAll('li').forEach(function(li,i){if(touched&&state[i])li.classList.add('done');});}
 var DONE={};
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
-function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);
-  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='概念查找（例：阴影、褶皱、强度）';inp.setAttribute('aria-label','Search knowledge index');
-  var TY={Concept:'概念',Method:'方法',Analogy:'比喻',Application:'用途',OpenQuestion:'开放性问题',Topic:'Topic'};var pre=document.body.getAttribute('data-root')||'';
-  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+((n.definition&&n.definition.ko)||'')).toLowerCase().indexOf(qv)>=0;}).map(function(n){
-    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?m.label.ko:'';}).filter(Boolean);
-    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+n.label.ko+'</b><span class="muted">'+n.label.en+'</span><div>'+((n.definition&&n.definition.ko)||'')+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">邻居：'+nb.join(', ')+'</div>':'')+'<a href="'+pre+(/\.html$/.test(n.page)?n.page:n.page.replace(/_index$/,'/index')+'.html')+n.anchor+'">前往查看说明 →</a></div>';}).join('');}
+function kg(){var raw=document.getElementById('kg-raw');var mount=document.getElementById('kg-mount');if(!raw||!mount)return;var K=JSON.parse(raw.textContent);var LG=(document.documentElement.lang||'ko').slice(0,2);function tx(o){o=o||{};return o[LG]||o.en||o.ko||'';}
+  mount.innerHTML='<input class="kg-search" type="search"><div class="kg-list"></div>';var list=mount.querySelector('.kg-list'),inp=mount.querySelector('input');inp.placeholder='概念查找（例：阴影、褶皱、强度）';inp.setAttribute('aria-label','搜索知识索引');
+  var TY={Concept:'概念',Method:'方法',Analogy:'比喻',Application:'用途',OpenQuestion:'开放性问题',Topic:'主题'};var pre=document.body.getAttribute('data-root')||'';
+  function render(){var qv=inp.value.trim().toLowerCase();list.innerHTML=K.nodes.filter(function(n){return !qv||(n.label.ko+' '+n.label.en+' '+tx(n.label)+' '+tx(n.definition||{ko:''})).toLowerCase().indexOf(qv)>=0;}).map(function(n){
+    var nb=K.edges.filter(function(e){return e.s===n.id||e.o===n.id;}).map(function(e){var o=e.s===n.id?e.o:e.s;var m=K.nodes.filter(function(x){return x.id===o;})[0];return m?tx(m.label):'';}).filter(Boolean);
+    return '<div class="kg-item"><span class="t">'+(TY[n.type]||n.type)+'</span><b>'+tx(n.label)+'</b><span class="muted">'+(tx(n.label)===n.label.en?'':n.label.en)+'</span><div>'+tx(n.definition||{ko:''})+'</div>'+(nb.length?'<div class="muted" style="font-size:12.5px">邻居：'+nb.join(', ')+'</div>':'')+'<a href="'+pre+(/\.html$/.test(n.page)?n.page:n.page.replace(/_index$/,'/index')+'.html')+n.anchor+'">前往查看说明 →</a></div>';}).join('');}
   inp.addEventListener('input',render);render();var ex=document.getElementById('export-mount');if(!ex)return;
   ex.innerHTML='<div class="exp-btns"><button class="btn" data-x="json">kg.json</button><button class="btn" data-x="ld">JSON-LD</button><button class="btn" data-x="ttl">Turtle (Protégé)</button><button class="btn" data-x="csv">CSV (Neo4j·Gephi)</button><button class="btn" data-x="bib">BibTeX</button><button class="btn" data-x="ris">RIS</button></div>';
   function dl(name,text,type){var b=new Blob([text],{type:type||'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -574,4 +574,35 @@ function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){va
   document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+/* ---------- 외국어판: 그림 안 글자가 상자·옆 글자·그림 밖으로 넘치면 글자 크기만 줄인다 ---------- */
+(function(){
+  var T=0;
+  function bb(e){try{return e.getBBox();}catch(x){return null;}}
+  function shrink(t,k){var b=+t.dataset.fs0||parseFloat(getComputedStyle(t).fontSize)||12;t.dataset.fs0=b;var c=parseFloat(t.style.fontSize)||b;t.style.fontSize=Math.max(b*0.55,c*k).toFixed(2)+'px';}
+  function one(svg){
+    var vb=svg.viewBox&&svg.viewBox.baseVal;if(!vb||!vb.width||!svg.getClientRects().length)return;
+    var ts=[].slice.call(svg.querySelectorAll('text')).filter(function(t){return !t.closest('[transform],defs')&&t.textContent.trim().length>1;});if(!ts.length)return;
+    var rs=[].slice.call(svg.querySelectorAll('rect')).filter(function(r){return !r.closest('[transform],defs');}).map(bb).filter(function(r){return r&&r.width>24&&r.height>12&&r.height<90&&r.width<vb.width*0.8;});
+    ts.forEach(function(t){t.style.fontSize='';
+      var b=bb(t);if(!b||!b.width)return;
+      var L=vb.x+2,R=vb.x+vb.width-2,an=getComputedStyle(t).textAnchor,x=an==='middle'?b.x+b.width/2:an==='end'?b.x+b.width:b.x;
+      var room=an==='middle'?2*Math.min(x-L,R-x):an==='end'?x-L:R-x;if(room>20&&b.width>room)shrink(t,room/b.width);
+      b=bb(t);var cy=b.y+b.height/2;
+      rs.forEach(function(r){if(cy<r.y||cy>r.y+r.height||x<r.x-1||x>r.x+r.width+1)return;if(an!=='middle'&&b.width>r.width*2.2)return;
+        var w=an==='middle'?2*Math.min(x-r.x,r.x+r.width-x)-4:an==='end'?x-r.x-3:r.x+r.width-x-3;
+        if(w>r.width*0.5&&b.width>w){shrink(t,w/b.width);b=bb(t);}});
+    });
+    for(var n=0;n<3;n++){var B=ts.map(bb),hit=false;
+      for(var i=0;i<ts.length;i++)for(var j=i+1;j<ts.length;j++){var p=B[i],q=B[j];if(!p||!q)continue;
+        var oy=Math.min(p.y+p.height,q.y+q.height)-Math.max(p.y,q.y),ox=Math.min(p.x+p.width,q.x+q.width)-Math.max(p.x,q.x);
+        if(oy>Math.min(p.height,q.height)*0.5&&ox>-4&&ox<Math.min(p.width,q.width)*0.9){var k=Math.max(0.7,1-(ox+6)/(p.width+q.width));shrink(ts[i],k);shrink(ts[j],k);B[i]=bb(ts[i]);B[j]=bb(ts[j]);hit=true;}}
+      if(!hit)break;}
+  }
+  function run(){T=0;document.querySelectorAll('svg[viewBox]').forEach(function(s){if(s.querySelector('text'))one(s);});}
+  function ask(){if(!T)T=requestAnimationFrame(run);}
+  ['input','change','click'].forEach(function(e){document.addEventListener(e,ask);});
+  window.addEventListener('load',function(){ask();setTimeout(ask,400);});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ask);
+  if('IntersectionObserver' in window)document.addEventListener('DOMContentLoaded',function(){var o=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;}))ask();});document.querySelectorAll('.panel,.scene').forEach(function(p){o.observe(p);});});
 })();
